@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demande produit Archvey Turf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: suni çim ürün kataloğu — biçilmiş şeritli çim, ürün etiketi gibi teknik özellik kartı
+   PICTURE: formun kendisi; başlıkta şeritli çim, ürün seçildikçe dolan teknik kart
+   COLOUR and TYPE: çim yeşili, beyaz çizgi, sarı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f2,#101410);--card:light-dark(#fff,#191f19);--ink:light-dark(#18201a,#ecf2ec);
+--mute:light-dark(#5e6a60,#a6b3a8);--line:light-dark(#dce4dc,#2f3a30);
+--court:light-dark(#2f7a3c,#3f9150);--court2:light-dark(#256431,#327a41);--out:light-dark(#2f7a3c,#1f5228);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.sys.ser{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.spec{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.spec h3{margin:0;padding:14px 16px;background:var(--court);color:#fff;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+.spec h3 span{display:block;font:500 14px Barlow,sans-serif;opacity:.9;margin-top:2px}
+.spec dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));margin:0;padding:6px 16px 14px;gap:0 16px}
+.spec dl div{padding:8px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute);font-size:13px}.spec dd{margin:0;font-weight:600;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px;padding:4px 0}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/fr/devis/turf-urun.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/turf-urun.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/turf-urun.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/turf-urun.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/turf-urun.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/turf-urun.html">
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/fr/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/turf-urun.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/turf-urun.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/turf-urun.html" hreflang="fr" lang="fr" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/turf-urun.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/turf-urun.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/fr/devis.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← Tous les formulaires</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="#fff" opacity=".07"><rect x="0" y="0" width="90" height="300"/><rect x="180" y="0" width="90" height="300"/><rect x="360" y="0" width="90" height="300"/><rect x="540" y="0" width="90" height="300"/><rect x="720" y="0" width="90" height="300"/></g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".5">
+   <rect x="40" y="30" width="820" height="440"/><line x1="450" y1="30" x2="450" y2="470"/>
+   <circle cx="450" cy="250" r="80"/><rect x="40" y="130" width="120" height="240"/><rect x="740" y="130" width="120" height="240"/>
+  </g>
+  <circle cx="450" cy="250" r="6" fill="#f2c230"/>
+ </svg>
+ <div class="in">
+  <h1>Demande de produit gazon synthétique Archvey Turf</h1>
+  <p>Choisissez votre usage, trouvez la gamme Archvey Turf et la hauteur de fibre adaptées, consultez les caractéristiques et demandez un devis.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="archvey-cim-urun-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="archvey-cim-urun-talebi"><input type="hidden" name="dil" value="fr">
+ <p class="hp"><label>Laisser vide <input name="bot-field"></label></p>
+ <input type="hidden" name="seri" id="h_seri">
+ <input type="hidden" name="hav_mm" id="h_hav">
+ <input type="hidden" name="urun_adi" id="h_ad">
+ <input type="hidden" name="urun_kodu" id="h_kod">
+
+ <fieldset>
+  <legend>Choix du produit</legend>
+  <p class="hint">En cas de doute, choisissez « Je souhaite une recommandation » pour la gamme ; nous conseillerons selon l’usage.</p>
+  <span class="lbl" style="margin-top:0">Usage</span>
+  <div class="sys" id="use">
+   <input type="radio" name="kullanim_alani" id="u1" value="Futbol" checked><label for="u1">Football<small>Terrains, foot à 5, sans remplissage et hybride</small></label>
+   <input type="radio" name="kullanim_alani" id="u2" value="Tenis"><label for="u2">Tennis<small>Court de tennis sablé</small></label>
+   <input type="radio" name="kullanim_alani" id="u3" value="Padel / çok amaçlı"><label for="u3">Padel / multisport<small>Padel, hockey, terrain multisport</small></label>
+   <input type="radio" name="kullanim_alani" id="u4" value="Bahçe / peyzaj"><label for="u4">Jardin / paysager<small>Jardin, terrasse, paysager</small></label>
+   <input type="radio" name="kullanim_alani" id="u5" value="Dekoratif"><label for="u5">Décoratif<small>Salons, événements, magasins</small></label>
+  </div>
+  <span class="lbl">Gamme</span>
+  <div class="sys ser" id="ser"></div>
+  <div id="havBox"><span class="lbl">Hauteur de fibre</span><div class="seg" id="hav"></div></div>
+  <div id="varBox"><span class="lbl">Version</span><div class="seg" id="var"></div></div>
+  <div class="spec" id="spec" aria-live="polite"></div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Informations sur le projet</legend>
+  <div class="grid">
+   <div><label for="yer">Lieu de livraison (ville / pays) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">Le lieu de livraison est obligatoire.</div></div>
+   <div><label for="ad2">Nom du projet / site</label><input type="text" id="ad2" name="proje_adi"></div>
+   <div class="full"><label for="alan">Quantité nécessaire <span class="req">*</span></label>
+    <div class="unit"><input type="number" id="alan" name="miktar_m2" min="1" step="1" inputmode="numeric" placeholder="ex. 800" required><span>m²</span></div>
+    <div class="dims">Calculer à partir des dimensions :
+     <input type="number" id="en" name="en_m" min="0" step="0.1" aria-label="Largeur (m)" placeholder="largeur (m)"> ×
+     <input type="number" id="boy" name="boy_m" min="0" step="0.1" aria-label="Longueur (m)" placeholder="longueur (m)">
+    </div>
+    <div class="err">Saisissez la quantité en m².</div></div>
+  </div>
+  <span class="lbl">Conditions de livraison</span>
+  <div class="seg">
+   <input type="radio" name="teslim" id="t1" value="Sadece ürün" checked><label for="t1">Produit seul</label>
+   <input type="radio" name="teslim" id="t2" value="Ürün + montaj"><label for="t2">Produit + pose</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Informations complémentaires</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">Remarques</label><textarea id="notlar" name="notlar" placeholder="Remplissage, sous-couche, couleur, date de livraison souhaitée…"></textarea></div>
+   <div class="full"><label for="dosya">Plan ou photo</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Coordonnées</legend>
+  <div class="grid">
+   <div><label for="ad">Nom et prénom <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">Le nom est obligatoire.</div></div>
+   <div><label for="firma">Société / organisme</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">Téléphone <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">Le numéro de téléphone est obligatoire.</div></div>
+   <div><label for="mail">E-mail <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">Saisissez une adresse e-mail valide.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>J’accepte le traitement de mes données personnelles, conformément à la loi turque sur la protection des données (KVKK), pour l’établissement du devis et pour être recontacté.</label><div class="err">Votre accord est nécessaire pour continuer.</div></div>
+  <button type="submit" id="go">Envoyer la demande de devis</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">Votre demande a bien été reçue</h2>
+ <p id="dp">Merci. Notre équipe vous contactera très prochainement.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">Nouvelle demande</button>
+</div>
+</main>
+
+<script>
+{
+const C={"S":{"DCR":{"ad":"Archvey Turf Decor Red","g":"dekor"},"DCG":{"ad":"Archvey Turf Decor Green","g":"dekor"},"CTF":{"ad":"Archvey Turf Court Flat","g":"court"},"CTT":{"ad":"Archvey Turf Court Texture","g":"court"},"CTB":{"ad":"Archvey Turf Court Color","g":"court"},"CTP":{"ad":"Archvey Turf Court Pro","g":"court"},"TNS":{"ad":"Archvey Turf Tennis","g":"tenis"},"DUO":{"ad":"Archvey Turf Duo","g":"futbol"},"DST":{"ad":"Archvey Turf Duo Start","g":"futbol"},"ECO":{"ad":"Archvey Turf Eco","g":"futbol"},"FLD":{"ad":"Archvey Turf Field","g":"futbol"},"PWR":{"ad":"Archvey Turf Power","g":"futbol"},"PWP":{"ad":"Archvey Turf Power Plus","g":"futbol"},"PWM":{"ad":"Archvey Turf Power Max","g":"futbol"},"MNO":{"ad":"Archvey Turf Mono","g":"futbol"},"PRC":{"ad":"Archvey Turf Pro C","g":"futbol"},"PRV":{"ad":"Archvey Turf Pro V","g":"futbol"},"PCX":{"ad":"Archvey Turf Pro C+","g":"futbol"},"PVX":{"ad":"Archvey Turf Pro V+","g":"futbol"},"PRM":{"ad":"Archvey Turf Premium","g":"futbol"},"ELT":{"ad":"Archvey Turf Elite","g":"futbol"},"GDN":{"ad":"Archvey Turf Garden","g":"bahce"},"GDS":{"ad":"Archvey Turf Garden Soft","g":"bahce"},"GDL":{"ad":"Archvey Turf Garden Lux","g":"bahce"},"LWN":{"ad":"Archvey Turf Lawn","g":"bahce"},"LWS":{"ad":"Archvey Turf Lawn Soft","g":"bahce"},"LWL":{"ad":"Archvey Turf Lawn Lux","g":"bahce"},"ZRC":{"ad":"Archvey Turf Zero Curl","g":"futbol"},"ZRT":{"ad":"Archvey Turf Zero Texture","g":"futbol"},"HYC":{"ad":"Archvey Turf Hybrid C","g":"futbol"},"HYV":{"ad":"Archvey Turf Hybrid V","g":"futbol"}},"O":["DCR","DCG","CTF","CTT","CTB","CTP","TNS","DUO","DST","ECO","FLD","PWR","PWP","PWM","MNO","PRC","PRV","PCX","PVX","PRM","ELT","GDN","GDS","GDL","LWN","LWS","LWL","ZRC","ZRT","HYC","HYV"],"D":[["DCR",340,7,90,0,1,1600,"5/32",86700,271,979,"AVY-DCR-340-07"],["DCR",280,8,90,0,1,1600,"5/32",71400,254,962,"AVY-DCR-280-08"],["DCR",340,8,90,0,1,1600,"5/32",86700,299,1007,"AVY-DCR-340-08"],["DCR",340,10,90,0,1,1600,"5/32",86700,356,1064,"AVY-DCR-340-10"],["DCG",250,7,90,0,1,1850,"5/32",63750,289,997,"AVY-DCG-250-07"],["DCG",250,8,90,0,1,1850,"5/32",63750,318,1026,"AVY-DCG-250-08"],["DCG",250,10,90,0,1,1850,"5/32",63750,376,1084,"AVY-DCG-250-10"],["CTF",240,11,160,0,3,5000,"5/32",61200,919,2252,"AVY-CTF-240-11"],["CTF",240,13,160,0,3,5000,"5/32",61200,1045,2378,"AVY-CTF-240-13"],["CTF",240,15,160,0,3,5000,"5/32",61200,1171,2504,"AVY-CTF-240-15"],["CTT",230,11,160,0,3,7000,"5/32",58650,1326,2658,"AVY-CTT-230-11"],["CTT",230,12,160,0,3,7000,"5/32",58650,1410,2743,"AVY-CTT-230-12"],["CTT",230,13,160,0,3,7000,"5/32",58650,1495,2828,"AVY-CTT-230-13"],["CTB",230,11,160,0,3,7000,"5/32",58650,1326,2658,"AVY-CTB-230-11"],["CTB",230,12,160,0,3,7000,"5/32",58650,1410,2743,"AVY-CTB-230-12"],["CTB",230,13,160,0,3,7000,"5/32",58650,1495,2828,"AVY-CTB-230-13"],["CTP",250,11,160,0,3,7300,"5/32",63750,1390,2723,"AVY-CTP-250-11"],["CTP",250,13,160,0,3,7300,"5/32",63750,1582,2915,"AVY-CTP-250-13"],["CTP",250,15,160,0,3,7300,"5/32",63750,1774,3106,"AVY-CTP-250-15"],["TNS",250,15,165,0,3,5000,"3/8",26625,507,1525,"AVY-TNS-250-15"],["TNS",230,18,165,0,3,5000,"3/8",24495,572,1590,"AVY-TNS-230-18"],["TNS",220,20,165,0,3,5000,"3/8",23430,598,1616,"AVY-TNS-220-20"],["TNS",210,22,165,0,3,5000,"3/8",22365,619,1637,"AVY-TNS-210-22"],["TNS",210,24,165,0,3,5000,"3/8",22365,665,1683,"AVY-TNS-210-24"],["TNS",210,26,165,0,3,5000,"3/8",22365,711,1729,"AVY-TNS-210-26"],["TNS",210,28,165,0,3,5000,"3/8",22365,757,1775,"AVY-TNS-210-28"],["DUO",210,25,165,1,3,5000,"3/8",22365,688,1706,"AVY-DUO-210-25"],["DUO",210,26,165,1,3,5000,"3/8",22365,711,1729,"AVY-DUO-210-26"],["DUO",200,30,165,1,3,5000,"3/8",21300,768,1893,"AVY-DUO-200-30"],["DUO",160,40,165,1,3,5000,"3/8",17040,810,1935,"AVY-DUO-160-40"],["DUO",160,45,165,1,3,5000,"3/8",17040,897,2022,"AVY-DUO-160-45"],["DUO",160,50,165,1,4,5000,"3/8",17040,985,2110,"AVY-DUO-160-50"],["DUO",160,55,165,1,5,5000,"3/8",17040,1073,2198,"AVY-DUO-160-55"],["DUO",160,60,165,1,5,5000,"3/8",17040,1161,2286,"AVY-DUO-160-60"],["DUO",145,40,165,1,2,5000,"3/8",15443,739,1864,"AVY-DUO-145-40"],["DUO",145,45,165,1,2,5000,"3/8",15443,818,1943,"AVY-DUO-145-45"],["DUO",145,50,165,1,3,5000,"3/8",15443,898,2023,"AVY-DUO-145-50"],["DUO",145,55,165,1,4,5000,"3/8",15443,977,2102,"AVY-DUO-145-55"],["DUO",145,60,165,1,4,5000,"3/8",15443,1057,2182,"AVY-DUO-145-60"],["DST",180,40,165,1,1,5000,"5/8",11475,541,1666,"AVY-DST-180-40"],["DST",180,45,165,1,1,5000,"5/8",11475,600,1725,"AVY-DST-180-45"],["DST",180,50,165,1,1,5000,"5/8",11475,659,1784,"AVY-DST-180-50"],["DST",180,55,165,1,1,5000,"5/8",11475,718,1843,"AVY-DST-180-55"],["DST",180,60,165,1,1,5000,"5/8",11475,777,1902,"AVY-DST-180-60"],["ECO",140,40,165,0,3,8000,"5/8",8925,685,1810,"AVY-ECO-140-40"],["ECO",140,50,165,0,4,8000,"5/8",8925,832,1957,"AVY-ECO-140-50"],["ECO",140,55,165,0,5,8000,"5/8",8925,906,2031,"AVY-ECO-140-55"],["ECO",140,60,165,0,5,8000,"5/8",8925,979,2104,"AVY-ECO-140-60"],["ECO",150,40,165,0,3,8000,"5/8",9563,730,1855,"AVY-ECO-150-40"],["ECO",150,50,165,0,3,8000,"5/8",9563,888,2013,"AVY-ECO-150-50"],["ECO",150,55,165,0,4,8000,"5/8",9563,967,2092,"AVY-ECO-150-55"],["ECO",150,60,165,0,4,8000,"5/8",9563,1045,2170,"AVY-ECO-150-60"],["FLD",130,40,165,0,3,11000,"5/8",8288,880,2058,"AVY-FLD-130-40"],["FLD",130,50,165,0,4,11000,"5/8",8288,1068,2245,"AVY-FLD-130-50"],["FLD",130,55,165,0,5,11000,"5/8",8288,1161,2339,"AVY-FLD-130-55"],["FLD",130,60,165,0,5,11000,"5/8",8288,1255,2433,"AVY-FLD-130-60"],["FLD",150,55,165,0,5,11000,"5/8",9563,1329,2507,"AVY-FLD-150-55"],["FLD",150,60,165,0,5,11000,"5/8",9563,1437,2615,"AVY-FLD-150-60"],["PWR",130,40,165,1,2,7500,"5/8",8288,600,1845,"AVY-PWR-130-40"],["PWR",130,50,165,1,2,7500,"5/8",8288,728,1973,"AVY-PWR-130-50"],["PWR",130,55,165,1,3,7500,"5/8",8288,792,2037,"AVY-PWR-130-55"],["PWR",130,60,165,1,3,7500,"5/8",8288,856,2101,"AVY-PWR-130-60"],["PWR",140,40,165,1,2,7500,"5/8",8925,642,1887,"AVY-PWR-140-40"],["PWR",140,50,165,1,2,7500,"5/8",8925,780,2025,"AVY-PWR-140-50"],["PWR",140,55,165,1,3,7500,"5/8",8925,849,2094,"AVY-PWR-140-55"],["PWR",140,60,165,1,3,7500,"5/8",8925,918,2163,"AVY-PWR-140-60"],["PWR",150,40,165,1,3,7500,"5/8",9563,685,1930,"AVY-PWR-150-40"],["PWR",150,50,165,1,3,7500,"5/8",9563,832,2077,"AVY-PWR-150-50"],["PWR",150,55,165,1,4,7500,"5/8",9563,906,2151,"AVY-PWR-150-55"],["PWR",150,60,165,1,4,7500,"5/8",9563,980,2225,"AVY-PWR-150-60"],["PWR",160,40,165,1,3,7500,"5/8",10200,727,1972,"AVY-PWR-160-40"],["PWR",160,50,165,1,3,7500,"5/8",10200,884,2129,"AVY-PWR-160-50"],["PWR",160,55,165,1,4,7500,"5/8",10200,963,2208,"AVY-PWR-160-55"],["PWR",160,60,165,1,4,7500,"5/8",10200,1042,2287,"AVY-PWR-160-60"],["PWP",130,40,165,0,2,9500,"5/8",8288,760,2005,"AVY-PWP-130-40"],["PWP",130,50,165,0,2,9500,"5/8",8288,922,2167,"AVY-PWP-130-50"],["PWP",130,55,165,0,3,9500,"5/8",8288,1003,2248,"AVY-PWP-130-55"],["PWP",130,60,165,0,3,9500,"5/8",8288,1084,2329,"AVY-PWP-130-60"],["PWP",140,40,165,0,2,9500,"5/8",8925,813,2058,"AVY-PWP-140-40"],["PWP",140,50,165,0,2,9500,"5/8",8925,988,2233,"AVY-PWP-140-50"],["PWP",140,55,165,0,3,9500,"5/8",8925,1075,2320,"AVY-PWP-140-55"],["PWP",140,60,165,0,3,9500,"5/8",8925,1163,2408,"AVY-PWP-140-60"],["PWP",150,40,165,0,3,9500,"5/8",9563,867,2112,"AVY-PWP-150-40"],["PWP",150,50,165,0,3,9500,"5/8",9563,1054,2299,"AVY-PWP-150-50"],["PWP",150,55,165,0,4,9500,"5/8",9563,1148,2393,"AVY-PWP-150-55"],["PWP",150,60,165,0,4,9500,"5/8",9563,1241,2486,"AVY-PWP-150-60"],["PWP",160,40,165,0,3,9500,"5/8",10200,921,2166,"AVY-PWP-160-40"],["PWP",160,50,165,0,3,9500,"5/8",10200,1120,2365,"AVY-PWP-160-50"],["PWP",160,55,165,0,4,9500,"5/8",10200,1220,2465,"AVY-PWP-160-55"],["PWP",160,60,165,0,4,9500,"5/8",10200,1320,2565,"AVY-PWP-160-60"],["PWM",130,40,165,0,2,10500,"5/8",8288,840,2085,"AVY-PWM-130-40"],["PWM",130,50,165,0,2,10500,"5/8",8288,1019,2264,"AVY-PWM-130-50"],["PWM",130,55,165,0,3,10500,"5/8",8288,1109,2354,"AVY-PWM-130-55"],["PWM",130,60,165,0,3,10500,"5/8",8288,1198,2443,"AVY-PWM-130-60"],["PWM",140,40,165,0,2,10500,"5/8",8925,899,2144,"AVY-PWM-140-40"],["PWM",140,50,165,0,2,10500,"5/8",8925,1092,2337,"AVY-PWM-140-50"],["PWM",140,55,165,0,3,10500,"5/8",8925,1189,2434,"AVY-PWM-140-55"],["PWM",140,60,165,0,3,10500,"5/8",8925,1285,2530,"AVY-PWM-140-60"],["PWM",150,40,165,0,3,10500,"5/8",9563,958,2203,"AVY-PWM-150-40"],["PWM",150,50,165,0,3,10500,"5/8",9563,1165,2410,"AVY-PWM-150-50"],["PWM",150,55,165,0,4,10500,"5/8",9563,1269,2514,"AVY-PWM-150-55"],["PWM",150,60,165,0,4,10500,"5/8",9563,1372,2617,"AVY-PWM-150-60"],["PWM",160,40,165,0,3,10500,"5/8",10200,1018,2263,"AVY-PWM-160-40"],["PWM",160,50,165,0,3,10500,"5/8",10200,1238,2483,"AVY-PWM-160-50"],["PWM",160,55,165,0,4,10500,"5/8",10200,1349,2594,"AVY-PWM-160-55"],["PWM",160,60,165,0,4,10500,"5/8",10200,1459,2704,"AVY-PWM-160-60"],["MNO",140,40,165,1,3,9000,"5/8",8925,771,1948,"AVY-MNO-140-40"],["MNO",140,50,165,1,3,9000,"5/8",8925,936,2114,"AVY-MNO-140-50"],["MNO",140,55,165,1,4,9000,"5/8",8925,1019,2196,"AVY-MNO-140-55"],["MNO",140,60,165,1,4,9000,"5/8",8925,1102,2279,"AVY-MNO-140-60"],["MNO",150,40,165,1,3,9000,"5/8",9563,821,1999,"AVY-MNO-150-40"],["MNO",150,50,165,1,3,9000,"5/8",9563,999,2176,"AVY-MNO-150-50"],["MNO",150,55,165,1,4,9000,"5/8",9563,1087,2265,"AVY-MNO-150-55"],["MNO",150,60,165,1,4,9000,"5/8",9563,1176,2354,"AVY-MNO-150-60"],["MNO",150,40,220,1,3,9000,"5/8",9563,821,2141,"AVY-MNO-150-40-HD"],["MNO",150,50,220,1,4,9000,"5/8",9563,999,2318,"AVY-MNO-150-50-HD"],["MNO",150,55,220,1,5,9000,"5/8",9563,1087,2407,"AVY-MNO-150-55-HD"],["MNO",150,60,220,1,5,9000,"5/8",9563,1176,2496,"AVY-MNO-150-60-HD"],["PRC",130,40,165,1,3,12000,"5/8",8288,960,2137,"AVY-PRC-130-40"],["PRC",130,50,165,1,4,12000,"5/8",8288,1165,2342,"AVY-PRC-130-50"],["PRC",130,55,165,1,5,12000,"5/8",8288,1267,2445,"AVY-PRC-130-55"],["PRC",130,60,165,1,5,12000,"5/8",8288,1369,2547,"AVY-PRC-130-60"],["PRC",140,40,165,1,3,12000,"5/8",8925,1027,2205,"AVY-PRC-140-40"],["PRC",140,50,165,1,4,12000,"5/8",8925,1248,2426,"AVY-PRC-140-50"],["PRC",140,55,165,1,5,12000,"5/8",8925,1358,2536,"AVY-PRC-140-55"],["PRC",140,60,165,1,5,12000,"5/8",8925,1469,2646,"AVY-PRC-140-60"],["PRC",130,40,220,1,4,12000,"5/8",8288,960,2330,"AVY-PRC-130-40-HD"],["PRC",130,50,220,1,5,12000,"5/8",8288,1165,2535,"AVY-PRC-130-50-HD"],["PRC",130,55,220,1,7,12000,"5/8",8288,1267,2638,"AVY-PRC-130-55-HD"],["PRC",130,60,220,1,7,12000,"5/8",8288,1369,2740,"AVY-PRC-130-60-HD"],["PRC",140,40,220,1,4,12000,"5/8",8925,1027,2398,"AVY-PRC-140-40-HD"],["PRC",140,50,220,1,5,12000,"5/8",8925,1248,2619,"AVY-PRC-140-50-HD"],["PRC",140,55,220,1,7,12000,"5/8",8925,1358,2729,"AVY-PRC-140-55-HD"],["PRC",140,60,220,1,7,12000,"5/8",8925,1469,2839,"AVY-PRC-140-60-HD"],["PRV",130,40,165,0,3,12000,"5/8",8288,960,2137,"AVY-PRV-130-40"],["PRV",130,50,165,0,4,12000,"5/8",8288,1165,2342,"AVY-PRV-130-50"],["PRV",130,55,165,0,5,12000,"5/8",8288,1267,2445,"AVY-PRV-130-55"],["PRV",130,60,165,0,5,12000,"5/8",8288,1369,2547,"AVY-PRV-130-60"],["PRV",140,40,165,0,3,12000,"5/8",8925,1027,2205,"AVY-PRV-140-40"],["PRV",140,50,165,0,4,12000,"5/8",8925,1248,2426,"AVY-PRV-140-50"],["PRV",140,55,165,0,5,12000,"5/8",8925,1358,2536,"AVY-PRV-140-55"],["PRV",140,60,165,0,5,12000,"5/8",8925,1469,2646,"AVY-PRV-140-60"],["PRV",130,40,220,0,4,12000,"5/8",8288,960,2330,"AVY-PRV-130-40-HD"],["PRV",130,50,220,0,5,12000,"5/8",8288,1165,2535,"AVY-PRV-130-50-HD"],["PRV",130,55,220,0,7,12000,"5/8",8288,1267,2638,"AVY-PRV-130-55-HD"],["PRV",130,60,220,0,7,12000,"5/8",8288,1369,2740,"AVY-PRV-130-60-HD"],["PRV",140,40,220,0,4,12000,"5/8",8925,1027,2398,"AVY-PRV-140-40-HD"],["PRV",140,50,220,0,5,12000,"5/8",8925,1248,2619,"AVY-PRV-140-50-HD"],["PRV",140,55,220,0,7,12000,"5/8",8925,1358,2729,"AVY-PRV-140-55-HD"],["PRV",140,60,220,0,7,12000,"5/8",8925,1469,2839,"AVY-PRV-140-60-HD"],["PCX",130,40,165,0,3,13000,"5/8",8288,1040,2217,"AVY-PCX-130-40"],["PCX",130,50,165,0,4,13000,"5/8",8288,1262,2439,"AVY-PCX-130-50"],["PCX",130,55,165,0,5,13000,"5/8",8288,1373,2550,"AVY-PCX-130-55"],["PCX",130,60,165,0,5,13000,"5/8",8288,1484,2661,"AVY-PCX-130-60"],["PCX",130,40,220,0,4,13000,"5/8",8288,1040,2422,"AVY-PCX-130-40-HD"],["PCX",130,50,220,0,5,13000,"5/8",8288,1262,2644,"AVY-PCX-130-50-HD"],["PCX",130,55,220,0,7,13000,"5/8",8288,1373,2755,"AVY-PCX-130-55-HD"],["PCX",130,60,220,0,7,13000,"5/8",8288,1484,2866,"AVY-PCX-130-60-HD"],["PVX",130,40,165,0,3,14000,"5/8",8288,1120,2297,"AVY-PVX-130-40"],["PVX",130,50,165,0,4,14000,"5/8",8288,1359,2536,"AVY-PVX-130-50"],["PVX",130,55,165,0,5,14000,"5/8",8288,1478,2656,"AVY-PVX-130-55"],["PVX",130,60,165,0,5,14000,"5/8",8288,1598,2775,"AVY-PVX-130-60"],["PVX",130,40,220,0,4,14000,"5/8",8288,1120,2502,"AVY-PVX-130-40-HD"],["PVX",130,50,220,0,5,14000,"5/8",8288,1359,2741,"AVY-PVX-130-50-HD"],["PVX",130,55,220,0,7,14000,"5/8",8288,1478,2861,"AVY-PVX-130-55-HD"],["PVX",130,60,220,0,7,14000,"5/8",8288,1598,2980,"AVY-PVX-130-60-HD"],["PRM",120,40,165,0,3,13200,"5/8",7650,981,2174,"AVY-PRM-120-40"],["PRM",120,50,165,0,3,13200,"5/8",7650,1189,2382,"AVY-PRM-120-50"],["PRM",120,55,165,0,4,13200,"5/8",7650,1293,2486,"AVY-PRM-120-55"],["PRM",120,60,165,0,4,13200,"5/8",7650,1397,2590,"AVY-PRM-120-60"],["PRM",130,40,165,0,3,13200,"5/8",8288,1056,2248,"AVY-PRM-130-40"],["PRM",130,50,165,0,4,13200,"5/8",8288,1281,2474,"AVY-PRM-130-50"],["PRM",130,55,165,0,5,13200,"5/8",8288,1394,2586,"AVY-PRM-130-55"],["PRM",130,60,165,0,5,13200,"5/8",8288,1506,2699,"AVY-PRM-130-60"],["PRM",140,40,165,0,3,13200,"5/8",8925,1130,2323,"AVY-PRM-140-40"],["PRM",140,50,165,0,4,13200,"5/8",8925,1373,2565,"AVY-PRM-140-50"],["PRM",140,55,165,0,5,13200,"5/8",8925,1494,2687,"AVY-PRM-140-55"],["PRM",140,60,165,0,5,13200,"5/8",8925,1616,2808,"AVY-PRM-140-60"],["PRM",120,40,220,0,4,13200,"5/8",7650,981,2379,"AVY-PRM-120-40-HD"],["PRM",120,50,220,0,5,13200,"5/8",7650,1189,2587,"AVY-PRM-120-50-HD"],["PRM",120,55,220,0,7,13200,"5/8",7650,1293,2691,"AVY-PRM-120-55-HD"],["PRM",120,60,220,0,7,13200,"5/8",7650,1397,2795,"AVY-PRM-120-60-HD"],["PRM",130,40,220,0,3,13200,"5/8",8288,1056,2453,"AVY-PRM-130-40-HD"],["PRM",130,50,220,0,5,13200,"5/8",8288,1281,2679,"AVY-PRM-130-50-HD"],["PRM",130,55,220,0,7,13200,"5/8",8288,1394,2791,"AVY-PRM-130-55-HD"],["PRM",130,60,220,0,7,13200,"5/8",8288,1506,2904,"AVY-PRM-130-60-HD"],["ELT",130,40,165,0,3,16000,"5/8",8288,1280,2487,"AVY-ELT-130-40"],["ELT",130,50,165,0,4,16000,"5/8",8288,1553,2760,"AVY-ELT-130-50"],["ELT",130,55,165,0,5,16000,"5/8",8288,1689,2897,"AVY-ELT-130-55"],["ELT",130,60,165,0,5,16000,"5/8",8288,1826,3033,"AVY-ELT-130-60"],["ELT",130,40,220,0,4,16000,"5/8",8288,1280,2692,"AVY-ELT-130-40-HD"],["ELT",130,50,220,0,5,16000,"5/8",8288,1553,2965,"AVY-ELT-130-50-HD"],["ELT",130,55,220,0,7,16000,"5/8",8288,1689,3102,"AVY-ELT-130-55-HD"],["ELT",130,60,220,0,7,16000,"5/8",8288,1826,3238,"AVY-ELT-130-60-HD"],["GDN",130,15,165,0,1,8900,"3/8",13845,529,1654,"AVY-GDN-130-15"],["GDN",130,18,165,0,2,8900,"3/8",13845,618,1743,"AVY-GDN-130-18"],["GDN",130,24,165,0,2,8900,"3/8",13845,770,1895,"AVY-GDN-130-24"],["GDN",130,30,165,0,2,8900,"3/8",13845,923,2048,"AVY-GDN-130-30"],["GDN",130,35,165,0,2,8900,"5/8",8288,628,1753,"AVY-GDN-130-35"],["GDN",130,40,165,0,2,8900,"5/8",8288,712,1837,"AVY-GDN-130-40"],["GDN",170,35,165,0,2,8900,"5/8",10838,804,1929,"AVY-GDN-170-35"],["GDN",220,35,165,0,2,8900,"5/8",14025,1023,2148,"AVY-GDN-220-35"],["GDN",220,50,165,0,2,8900,"5/8",14025,1421,2546,"AVY-GDN-220-50"],["GDS",190,15,165,0,2,8900,"3/8",20235,728,1853,"AVY-GDS-190-15"],["GDS",190,20,165,0,2,8900,"3/8",20235,932,2057,"AVY-GDS-190-20"],["GDS",190,25,165,0,2,8900,"3/8",20235,1118,2243,"AVY-GDS-190-25"],["GDS",190,30,165,0,2,8900,"3/8",20235,1303,2428,"AVY-GDS-190-30"],["GDS",190,35,165,0,2,8900,"3/8",20235,1489,2614,"AVY-GDS-190-35"],["GDS",190,40,165,0,2,8900,"3/8",20235,1693,2818,"AVY-GDS-190-40"],["GDL",250,15,165,0,2,8900,"3/8",26625,927,2052,"AVY-GDL-250-15"],["GDL",250,20,165,0,2,8900,"3/8",26625,1196,2321,"AVY-GDL-250-20"],["GDL",250,25,165,0,2,8900,"3/8",26625,1440,2565,"AVY-GDL-250-25"],["GDL",250,30,165,0,2,8900,"3/8",26625,1684,2809,"AVY-GDL-250-30"],["GDL",250,35,165,0,2,8900,"3/8",26625,1928,3053,"AVY-GDL-250-35"],["GDL",250,40,165,0,2,8900,"3/8",26625,2197,3322,"AVY-GDL-250-40"],["GDL",270,50,165,0,2,8900,"3/8",28755,2892,4017,"AVY-GDL-270-50"],["LWN",150,15,165,0,1,6000,"3/8",15975,401,1526,"AVY-LWN-150-15"],["LWN",150,18,165,0,1,6000,"3/8",15975,471,1596,"AVY-LWN-150-18"],["LWN",150,20,165,0,1,6000,"3/8",15975,510,1635,"AVY-LWN-150-20"],["LWN",150,22,165,0,1,6000,"3/8",15975,550,1675,"AVY-LWN-150-22"],["LWN",150,26,165,0,1,6000,"3/8",15975,629,1754,"AVY-LWN-150-26"],["LWN",150,30,165,0,1,6000,"3/8",15975,708,1833,"AVY-LWN-150-30"],["LWN",150,35,165,0,1,6000,"5/8",9563,483,1608,"AVY-LWN-150-35"],["LWN",200,35,165,0,1,6000,"5/8",12750,630,1755,"AVY-LWN-200-35"],["LWN",250,35,165,0,2,6000,"5/8",15938,778,1903,"AVY-LWN-250-35"],["LWN",130,40,165,0,1,6000,"5/8",8288,480,1605,"AVY-LWN-130-40"],["LWN",150,40,165,0,1,6000,"5/8",9563,548,1673,"AVY-LWN-150-40"],["LWS",200,15,165,0,1,6000,"3/8",21300,513,1638,"AVY-LWS-200-15"],["LWS",200,18,165,0,2,6000,"3/8",21300,606,1731,"AVY-LWS-200-18"],["LWS",200,20,165,0,2,6000,"3/8",21300,658,1783,"AVY-LWS-200-20"],["LWS",200,25,165,0,2,6000,"3/8",21300,790,1915,"AVY-LWS-200-25"],["LWS",200,30,165,0,2,6000,"3/8",21300,921,2046,"AVY-LWS-200-30"],["LWS",200,35,165,0,2,6000,"3/8",21300,1053,2178,"AVY-LWS-200-35"],["LWS",200,40,165,0,2,6000,"3/8",21300,1198,2323,"AVY-LWS-200-40"],["LWL",260,15,165,0,2,6000,"3/8",27690,648,1773,"AVY-LWL-260-15"],["LWL",260,18,165,0,2,6000,"3/8",27690,767,1892,"AVY-LWL-260-18"],["LWL",260,20,165,0,2,6000,"3/8",27690,836,1961,"AVY-LWL-260-20"],["LWL",260,25,165,0,2,6000,"3/8",27690,1007,2132,"AVY-LWL-260-25"],["LWL",260,30,165,0,2,6000,"3/8",27690,1178,2303,"AVY-LWL-260-30"],["LWL",260,35,165,0,2,6000,"3/8",27690,1349,2474,"AVY-LWL-260-35"],["LWL",260,40,165,0,2,6000,"3/8",27690,1537,2662,"AVY-LWL-260-40"],["ZRC",260,20,160,1,3,16300,"3/8",27690,2271,3444,"AVY-ZRC-260-20"],["ZRC",260,22,160,1,3,16300,"3/8",27690,2457,3630,"AVY-ZRC-260-22"],["ZRC",250,28,160,1,3,16300,"3/8",26625,2906,4078,"AVY-ZRC-250-28"],["ZRC",230,33,160,1,3,16300,"3/8",24495,3099,4271,"AVY-ZRC-230-33"],["ZRT",260,20,160,1,3,15800,"3/8",27690,2201,3374,"AVY-ZRT-260-20"],["ZRT",260,22,160,1,3,15800,"3/8",27690,2381,3554,"AVY-ZRT-260-22"],["ZRT",250,28,160,1,3,15800,"3/8",26625,2816,3989,"AVY-ZRT-250-28"],["ZRT",230,33,160,1,3,15800,"3/8",24495,3004,4176,"AVY-ZRT-230-33"],["HYC",110,50,160,0,2,7500,"5/8",7013,623,1218,"AVY-HYC-110-50"],["HYC",110,55,160,0,2,7500,"5/8",7013,678,1273,"AVY-HYC-110-55"],["HYC",110,60,160,0,2,7500,"5/8",7013,732,1327,"AVY-HYC-110-60"],["HYV",110,50,160,0,2,12000,"5/8",7013,998,1593,"AVY-HYV-110-50"],["HYV",110,55,160,0,2,12000,"5/8",7013,1084,1679,"AVY-HYV-110-55"],["HYV",110,60,160,0,2,12000,"5/8",7013,1171,1766,"AVY-HYV-110-60"]]};
+const G={'Futbol':'futbol','Tenis':'tenis','Padel / çok amaçlı':'court','Bahçe / peyzaj':'bahce','Dekoratif':'dekor'};
+const TAG={ZRC:'Sans remplissage',ZRT:'Sans remplissage',HYC:'Pour gazon hybride',HYV:'Pour gazon hybride',CTB:'Bleu / terre cuite',DCR:'Rouge',DCG:'Vert'};
+const P=C.D.map(a=>({s:a[0],sik:a[1],hav:a[2],taban:a[3],zebra:!!a[4],gar:a[5],dtex:a[6],gauge:a[7],ilme:a[8],iplik:a[9],top:a[10],kod:a[11]}));
+const nm=p=>`${C.S[p.s].ad} ${p.sik}${p.taban===220?' HD':''}`;
+const $=id=>document.getElementById(id);
+const f=$('f'),ser=$('ser'),hav=$('hav'),vr=$('var'),spec=$('spec');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=n=>n.toLocaleString('fr-FR');
+const rng=a=>{const lo=Math.min(...a),hi=Math.max(...a);return lo===hi?`${lo}`:`${lo}–${hi}`};
+const uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
+let st={s:null,h:null,v:null};
+const cur=()=>f.querySelector('input[name=kullanim_alani]:checked').value;
+const pills=(el,items,sel,name)=>{el.innerHTML=items.map((it,i)=>`<input type="radio" name="${name}" id="${name}${i}" value="${esc(it.v)}"${it.v==sel?' checked':''}><label for="${name}${i}">${esc(it.l)}</label>`).join('')};
+function drawSeries(){
+ const g=G[cur()];const codes=C.O.filter(c=>C.S[c].g===g);
+ ser.innerHTML=codes.map(c=>{const ps=P.filter(p=>p.s===c);
+  const bits=[TAG[c],ps.some(p=>p.zebra)?'Zebra':'',`${rng(ps.map(p=>p.hav))} mm`,`${rng(ps.map(p=>p.gar))} ans de garantie`,ps.some(p=>p.taban===220)?'Option dossier HD':''].filter(Boolean);
+  return `<input type="radio" name="_seri" id="s_${c}" value="${c}"${c===st.s?' checked':''}><label for="s_${c}">${esc(C.S[c].ad)}<small>${esc(bits.join(' · '))}</small></label>`}).join('')
+  +`<input type="radio" name="_seri" id="s_0" value=""${st.s?'':' checked'}><label for="s_0">Je souhaite une recommandation<small>Nous conseillons selon l’usage</small></label>`;
+}
+function drawRest(){
+ const ps=st.s?P.filter(p=>p.s===st.s):[];
+ $('havBox').hidden=!st.s;
+ const hs=uniq(ps.map(p=>p.hav));if(!hs.includes(st.h))st.h=hs.includes(50)?50:hs[0]??null;
+ pills(hav,hs.map(h=>({v:h,l:h+' mm'})),st.h,'_hav');
+ const vs=ps.filter(p=>p.hav===st.h).sort((a,b)=>a.sik-b.sik||a.taban-b.taban);
+ if(!vs.some(p=>p.kod===st.v))st.v=vs[0]?.kod??null;
+ $('varBox').hidden=vs.length<2;
+ pills(vr,vs.map(p=>({v:p.kod,l:`${p.sik} points · dossier ${p.taban} g${p.taban===220?' (HD)':''}`})),st.v,'_var');
+ const p=P.find(x=>x.kod===st.v);
+ if(!p){spec.innerHTML=`<h3>Je souhaite une recommandation<span>Nous choisirons la gamme et la hauteur de fibre pour vous.</span></h3><div class="empty" style="padding:12px 16px">Indiquez votre usage et vos remarques ; nous comparerons les produits adaptés dans le devis.</div>`;
+  $('h_seri').value='Öneri istiyorum';$('h_hav').value=$('h_ad').value=$('h_kod').value='';return}
+ const rows=[['Garantie',p.gar+' ans'],['Aspect zébré',p.zebra?'Oui':'Non'],['Dtex total',tr(p.dtex)+' dtex'],['Gauge',p.gauge],['Densité de points',p.sik],['Nombre de touffes',tr(p.ilme)+' /m²'],['Dossier',p.taban+' gr'],['Poids du fil',tr(p.iplik)+' gr/m²'],['Poids total',tr(p.top)+' gr/m²']];
+ spec.innerHTML=`<h3>${esc(nm(p))} – ${p.hav} mm<span>Référence ${esc(p.kod)}</span></h3><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+ $('h_seri').value=C.S[p.s].ad;$('h_hav').value=p.hav;$('h_ad').value=`${nm(p)} – ${p.hav} mm`;$('h_kod').value=p.kod;
+}
+const render=()=>{drawSeries();drawRest()};
+f.addEventListener('change',e=>{const t=e.target;
+ if(t.name==='kullanim_alani'){st={s:null,h:null,v:null};render()}
+ else if(t.name==='_seri'){st.s=t.value||null;st.h=null;st.v=null;drawRest()}
+ else if(t.name==='_hav'){st.h=+t.value;st.v=null;drawRest()}
+ else if(t.name==='_var'){st.v=t.value;drawRest()}});
+render();
+
+const alan=$('alan'),en=$('en'),boy=$('boy');
+const calc=()=>{const a=parseFloat(en.value)*parseFloat(boy.value);if(a>0)alan.value=Math.round(a)};
+en.addEventListener('input',calc);boy.addEventListener('input',calc);
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const box=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  box.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={urun_adi:'Produit',urun_kodu:'Référence',kullanim_alani:'Usage',seri:'Gamme',konum:'Lieu de livraison',proje_adi:'Projet',miktar_m2:'Quantité (m²)',teslim:'Conditions de livraison',notlar:'Remarques',ad_soyad:'Nom et prénom',firma:'Société',telefon:'Téléphone',eposta:'E-mail'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'Je souhaite une recommandation';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='Votre demande a bien été reçue';$('dp').textContent='Merci. Notre équipe vous contactera très prochainement.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f);for(const k of['_seri','_hav','_var'])fd.delete(k);
+ const go=$('go');go.disabled=true;go.textContent='Envoi…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'Votre demande n’a pas pu être envoyée':'Aperçu : demande non envoyée';
+  $('dp').textContent=CANLI?'Votre demande ne nous est pas parvenue. Réessayez dans un instant ou envoyez les informations ci-dessous à info@archvey.com ou par WhatsApp au +90 541 689 56 70.':'Cette page n’est pas reliée à un serveur pour le moment. Une fois le formulaire en ligne, les demandes sont transmises automatiquement. Vos saisies figurent ci-dessous.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='Envoyer la demande de devis';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();st={s:null,h:null,v:null};render();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

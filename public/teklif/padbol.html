@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archvey Padbol Teklif Talebi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: padbol kortu — küçük cam kafes, modüler PVC zemin, orta file
+   PICTURE: formun kendisi; başlıkta üstten görünen 6 × 10 m kort
+   COLOUR and TYPE: mor-lacivert, cam açık mavisi, top sarısı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5f9,#0f141b);--card:light-dark(#fff,#18202b);--ink:light-dark(#141c27,#e9eff7);
+--mute:light-dark(#5b6676,#a6b1c1);--line:light-dark(#dae1ea,#2c3747);
+--court:light-dark(#4b3fa8,#6d60d0);--court2:light-dark(#3c3289,#5a4fb8);--out:light-dark(#3a2f86,#231c55);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.ser-h{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:20px 0 8px}.ser-h small{font:400 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.sys.two label small{margin-top:4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lists div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14px}
+.lists h4{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.lists ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:600px){.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/teklif/padbol.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/padbol.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/padbol.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/padbol.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/padbol.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/padbol.html">
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/padbol.html" hreflang="tr" lang="tr" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/padbol.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/padbol.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/padbol.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/padbol.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/teklif.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← Tüm teklif formları</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="300" y="60" width="300" height="180" fill="#8a7ff0" opacity=".2"/>
+  <g fill="#bfe3ff" opacity=".12"><rect x="300" y="60" width="40" height="180"/><rect x="560" y="60" width="40" height="180"/></g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".25"><rect x="300" y="60" width="300" height="180"/><line x1="450" y1="50" x2="450" y2="250"/></g>
+  <rect x="0" y="292" width="900" height="8" fill="#e3ef4a" opacity=".8"/>
+ </svg>
+ <div class="in">
+  <h1>Archvey Padbol kortu için teklif talebi</h1>
+  <p>Kort modelini seçin; çelik konstrüksiyon, cam, modüler PVC zemin, aydınlatma ve ekipman dahil size fiyat teklifi iletelim.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="padbol-kort-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="padbol-kort-teklif-talebi"><input type="hidden" name="dil" value="tr">
+ <p class="hp"><label>Boş bırakın <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>Proje bilgileri</legend>
+  <div class="grid">
+   <div><label for="yer">Proje konumu (il / ülke) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">Proje konumu gerekli.</div></div>
+   <div><label for="proje">Tesis / kulüp adı</label><input type="text" id="proje" name="tesis_adi"></div>
+   <div><label for="adet">Toplam kort sayısı <span class="req">*</span></label><div class="unit"><input type="number" id="adet" name="kort_sayisi" min="1" step="1" value="1" inputmode="numeric" required><span>kort</span></div><div class="err">Kort sayısını girin.</div></div>
+   <div><label for="ortam">Kurulum yeri</label>
+    <select id="ortam" name="kurulum_yeri"><option value="Açık alan">Açık alan</option><option value="Kapalı salon içi">Kapalı salon içi</option><option value="Bilmiyorum">Bilmiyorum</option></select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Kort modeli</legend>
+  <p class="hint">Tüm modeller 6 × 10 m ölçüsünde, sıcak daldırma galvaniz kaplı çelik konstrüksiyon ve 50 × 50 × 4 mm çelik hasırlıdır.</p>
+  <div class="sys two"><input type="radio" name="model" id="m1" value="Archvey Padbol Classic"><label for="m1">Archvey Padbol Classic<small>6 × 10 m · klasik kafes · 10 mm cam · yerli modüler PVC zemin · 4 LED · 90 km/s rüzgâr</small></label><input type="radio" name="model" id="m2" value="Archvey Padbol Panorama"><label for="m2">Archvey Padbol Panorama<small>6 × 10 m · panoramik cam · 12 mm cam · Gerflor modüler PVC zemin · 4 LED · 70 km/s rüzgâr</small></label><input type="radio" name="model" id="m3" value="Archvey Padbol Classic Roof"><label for="m3">Archvey Padbol Classic Roof<small>6 × 10 m · çatılı · 10 mm cam · yerli modüler PVC zemin · 8 LED · 90 km/s rüzgâr</small></label><input type="radio" name="model" id="m4" value="Archvey Padbol Panorama Roof"><label for="m4">Archvey Padbol Panorama Roof<small>6 × 10 m · çatılı panoramik · 12 mm cam · Gerflor modüler PVC zemin · 8 LED · 70 km/s rüzgâr</small></label><input type="radio" name="model" id="m0" value="Öneri istiyorum" checked><label for="m0">Öneri istiyorum<small>Konum ve kullanıma göre biz önerelim</small></label></div>
+  <div class="lists">
+   <div><h4>Kort fiyatına dahil</h4><ul><li>Galvaniz çelik konstrüksiyon ve hasır</li><li>Temperli cam</li><li>Modüler PVC spor zemini</li><li>LED projektörler</li><li>Metal direk ve file</li></ul></div>
+   <div><h4>Dahil değil</h4><ul><li>Aydınlatma kablosu ve elektrik tesisatı</li><li>Nakliye</li><li>Montaj</li></ul></div>
+  </div>
+  <span class="lbl">Bunlar da teklife eklensin</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="ek" value="Montaj" checked>Montaj</label>
+   <label class="ck"><input type="checkbox" name="ek" value="Nakliye">Nakliye</label>
+  </div>
+  <p class="note">Fiyatlar fabrika teslimdir (EXW). Montaj hizmetinde ekibimizin yol, konaklama ve yemek giderleri ile vinç ayrıca karşılanır.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>Ek bilgiler</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">Notlar</label><textarea id="notlar" name="notlar" placeholder="Zemin durumu (beton / asfalt), renk isteği, istenen tarih…"></textarea></div>
+   <div class="full"><label for="dosya">Vaziyet planı veya fotoğraf</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>İletişim bilgileri</legend>
+  <div class="grid">
+   <div><label for="ad">Ad soyad <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">Ad soyad gerekli.</div></div>
+   <div><label for="firma">Firma / kurum</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">Telefon <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">Telefon numarası gerekli.</div></div>
+   <div><label for="mail">E-posta <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">Geçerli bir e-posta girin.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>Kişisel verilerimin teklif hazırlanması ve benimle iletişime geçilmesi amacıyla KVKK kapsamında işlenmesini kabul ediyorum.</label><div class="err">Devam etmek için onay gerekli.</div></div>
+  <button type="submit" id="go">Teklif talebini gönder</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">Talebiniz alındı</h2>
+ <p id="dp">Teşekkürler. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">Yeni talep</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'Konum',tesis_adi:'Tesis',kort_sayisi:'Kort sayısı',kurulum_yeri:'Kurulum yeri',model:'Model',ek:'Ek kalemler',notlar:'Notlar',ad_soyad:'Ad soyad',firma:'Firma',telefon:'Telefon',eposta:'E-posta'};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(v)}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='Talebiniz alındı';$('dp').textContent='Teşekkürler. Ekibimiz en kısa sürede sizinle iletişime geçecek.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='Gönderiliyor…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'Talebiniz gönderilemedi':'Önizleme: talep gönderilmedi';
+  $('dp').textContent=CANLI?'Talebiniz bize ulaşmadı. Lütfen birazdan tekrar deneyin ya da aşağıdaki bilgileri info@archvey.com adresine veya WhatsApp +90 541 689 56 70 numarasına gönderin.':'Bu sayfa şu an bir sunucuya bağlı değil. Form sitenizde (ör. Netlify) yayınlandığında talepler otomatik olarak iletilir. Girilen bilgiler aşağıda.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='Teklif talebini gönder';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

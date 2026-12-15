@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>კალათბურთის პარკეტის ფასის მოთხოვნა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: basketbol salonu parkesi — sıra sıra ahşap şeritler, üzerinde saha çizgileri
+   PICTURE: formun kendisi; başlıkta parke şeritleri üzerinde pota alanı çizgileri, gövdede görselli sistem kartları
+   COLOUR and TYPE: meşe kahvesi bant, basketbol turuncusu vurgu, beyaz çizgi; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4f0,#14110e);--card:light-dark(#fff,#1e1a16);--ink:light-dark(#221c16,#f1ebe4);
+--mute:light-dark(#6a5f55,#b3a79b);--line:light-dark(#e5ddd4,#3a322a);
+--court:light-dark(#c2561a,#e0702f);--court2:light-dark(#a14614,#c45f25);--out:light-dark(#8a5a2b,#5a3a1b);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.rq.bad .sys label{border-color:#c2410c}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.sys.img label{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.sys.img .ph{background:#fff;height:120px;display:grid;place-items:center;padding:8px}
+.sys.img .ph img{max-width:100%;max-height:104px;object-fit:contain}
+.sys.img .ph.none{background:var(--bg);color:var(--mute);font:700 40px "Barlow Condensed",sans-serif}
+.sys.img .tx{padding:10px 12px 12px}
+.sys .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--acc);color:#221c16;border-radius:99px;padding:1px 8px;margin-bottom:4px}
+.sub{margin-top:4px}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ka/quote/basketbol-parke.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/basketbol-parke.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/basketbol-parke.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/basketbol-parke.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/basketbol-parke.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/basketbol-parke.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Georgian",Barlow,system-ui,sans-serif!important}</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/basketbol-parke.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/basketbol-parke.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/basketbol-parke.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/basketbol-parke.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/basketbol-parke.html" hreflang="ka" lang="ka" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ka/index.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← ყველა ფორმა</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="#fff" opacity=".06"><rect x="0" y="0" width="900" height="18"/><rect x="0" y="36" width="900" height="18"/><rect x="0" y="72" width="900" height="18"/><rect x="0" y="108" width="900" height="18"/><rect x="0" y="144" width="900" height="18"/><rect x="0" y="180" width="900" height="18"/><rect x="0" y="216" width="900" height="18"/><rect x="0" y="252" width="900" height="18"/><rect x="0" y="288" width="900" height="18"/></g>
+  <g stroke="#000" stroke-width="1" opacity=".12"><line x1="0" y1="0" x2="0" y2="18"/><line x1="137" y1="18" x2="137" y2="36"/><line x1="274" y1="36" x2="274" y2="54"/><line x1="411" y1="54" x2="411" y2="72"/><line x1="548" y1="72" x2="548" y2="90"/><line x1="685" y1="90" x2="685" y2="108"/><line x1="822" y1="108" x2="822" y2="126"/><line x1="59" y1="126" x2="59" y2="144"/><line x1="196" y1="144" x2="196" y2="162"/><line x1="333" y1="162" x2="333" y2="180"/><line x1="470" y1="180" x2="470" y2="198"/><line x1="607" y1="198" x2="607" y2="216"/><line x1="744" y1="216" x2="744" y2="234"/><line x1="881" y1="234" x2="881" y2="252"/><line x1="118" y1="252" x2="118" y2="270"/><line x1="255" y1="270" x2="255" y2="288"/><line x1="392" y1="288" x2="392" y2="306"/></g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".32">
+   <path d="M900 60 H690 V240 H900"/><path d="M690 150 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0"/>
+   <path d="M900 -20 A230 230 0 0 0 900 320"/><line x1="40" y1="0" x2="40" y2="300"/><circle cx="40" cy="150" r="70"/>
+  </g>
+  <rect x="0" y="292" width="900" height="8" fill="#e0702f" opacity=".9"/>
+ </svg>
+ <div class="in">
+  <h1>ფასის მოთხოვნა კალათბურთის პარკეტისთვის</h1>
+  <p>გაგვიზიარეთ დარბაზის ზომები და აირჩიეთ FIBA-ს მიერ დამტკიცებული ან სტანდარტული პარკეტი; ფასს გამოგიგზავნით.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="basketbol-parke-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="basketbol-parke-teklif-talebi"><input type="hidden" name="dil" value="ka">
+ <p class="hp"><label>დატოვეთ ცარიელი <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>დარბაზის ინფორმაცია</legend>
+  <p class="hint">დარბაზის მდებარეობა, ზომები და გამოყენების დონე.</p>
+  <div class="grid">
+   <div><label for="yer">პროექტის მდებარეობა (ქალაქი / ქვეყანა) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">პროექტის მდებარეობა სავალდებულოა.</div></div>
+   <div><label for="tur">დარბაზის ტიპი</label>
+    <select id="tur" name="salon_turu"><option value="Basketbol salonu">კალათბურთის დარბაზი</option><option value="Çok amaçlı spor salonu">მრავალფუნქციური სპორტული დარბაზი</option><option value="Okul spor salonu">სკოლის სპორტული დარბაზი</option><option value="Antrenman salonu">სავარჯიშო დარბაზი</option><option value="Diğer">სხვა</option></select></div>
+   <div class="full"><label for="alan">პარკეტის ფართობი <span class="req">*</span></label>
+    <div class="dims" style="margin:0 0 8px">სიგანე × სიგრძე:
+     <input type="number" id="en" name="en_m" min="0" step="0.1" aria-label="სიგანე (მ)" placeholder="სიგანე (მ)"> ×
+     <input type="number" id="boy" name="boy_m" min="0" step="0.1" aria-label="სიგრძე (მ)" placeholder="სიგრძე (მ)">
+    </div>
+    <div class="unit"><input type="number" id="alan" name="alan_m2" min="1" step="1" inputmode="numeric" placeholder="მაგ. 608 (32 × 19 მ)" required><span>m²</span></div>
+    <div class="err">შეიყვანეთ ფართობი მ²-ში ან ჩაწერეთ სიგანე და სიგრძე.</div></div>
+   <div><label for="zemin">არსებული ქვესაფარი</label>
+    <select id="zemin" name="alt_zemin"><option value="Beton / şap hazır">ბეტონი / მოჭიმვა მზადაა</option><option value="Beton dökülecek">ბეტონი ჩასასხმელია</option><option value="Eski zemin sökülecek">ძველი იატაკი მოსახსნელია</option><option value="Bilmiyorum">არ ვიცი</option></select></div>
+   <div><label for="sev">გამოყენების დონე</label>
+    <select id="sev" name="kullanim_seviyesi"><option value="Profesyonel / FIBA müsabakası">პროფესიული / FIBA შეჯიბრი</option><option value="Kulüp / lig maçları">კლუბური / ლიგის თამაშები</option><option value="Okul / antrenman">სკოლა / ვარჯიში</option><option value="Çok amaçlı (etkinlik dahil)">მრავალფუნქციური (ღონისძიებების ჩათვლით)</option></select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>პარკეტის ტიპი</legend>
+  <p class="hint">FIBA-ს შეჯიბრების დარბაზებში უნდა აირჩიოთ FIBA-ს მიერ დამტკიცებული პარკეტი.</p>
+  <div class="rq">
+  <div class="sys two img">
+   <input type="radio" name="parke_tipi" id="s1" value="FIBA onaylı parke" required><label for="s1"><div class="ph"><img src="data:image/jpeg;base64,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YiudFqVtzVuNDEKmSCTaDz5ZrOt7G8vWaOOHZGD981s2+pukYS8XzR0DVf8AtlnbW6onz55wO9FilK5XsNCtrNgzESOR95ulSX2rW9tDsTbJOOAi1lXuo3F03lF/JU/wCs6Ty44sK+XHcmqjG4nMZqGo3l7cASHZGv8AAOKg8mR1CohZj0A5NbmheEdZ8SXix2Vu+xj80rDAUete3eFvhno2gIJbrF/dg581x0/CrjTbZDfc808F/DTU9amW51JWs7RcEgjlx6V7jpGgaVodt5Gm2iQr3PUn8a0lVVGFAA9AMUtdMKaiZylfYKKKK0JCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAxfEHhnTPEWnm2voF3DlJAMFTXi3iz4earoFy01ojXtmefMA5X2xX0HSMquu1lDD0IzWc6akUpW3PlSJN8ascrg4wev5U5y6Tlohl8dK9v8U/DnT9Uia60tBa3gOTjo/tXC6b8NtevfEctreD7FbRD55hzu+lczpNOxpe+x57Fa3c+ppHBE91cSHAjUcCvVvCnwj33CX3idPlHIswe/ua9C0Dwho3h+Ffslshnx80zDJJrfrojT6shy7FezsbWwtEtrSBIokGFVRViiitdiAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACk70UUALRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQB/9k=" alt=""></div><div class="tx">FIBA-ს მიერ დამტკიცებული პარკეტი<small>იმპორტირებული ლამინირებული პარკეტი · პროფესიული შეჯიბრების დარბაზებისთვის</small></div></label>
+   <input type="radio" name="parke_tipi" id="s2" value="Normal parke"><label for="s2"><div class="ph"><img src="data:image/jpeg;base64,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" alt=""></div><div class="tx">სტანდარტული პარკეტი<small>ადგილობრივი წარმოების მასიური მუხა · კლუბის, სკოლისა და სავარჯიშო დარბაზებისთვის</small></div></label>
+  </div>
+  <div class="err">აირჩიეთ პარკეტის ტიპი.</div>
+  </div>
+  <span class="lbl">მონტაჟი ჩავრთოთ?</span>
+  <div class="seg">
+   <input type="radio" name="montaj" id="m1" value="Evet, malzeme + montaj" checked><label for="m1">დიახ, მასალა + მონტაჟი</label>
+   <input type="radio" name="montaj" id="m0" value="Sadece malzeme"><label for="m0">მხოლოდ მასალა</label>
+  </div>
+  <label class="ck" style="margin-top:12px;max-width:360px"><input type="checkbox" name="nakliye" value="Evet">ტრანსპორტირებაც ჩართეთ შეთავაზებაში</label>
+  <p class="note">ფასები სტამბოლის ქარხნიდანაა (EXW); ტრანსპორტი ცალკე ითვლება მოცულობით. დაახლოებით 1 500 მ² პარკეტს სჭირდება ორი 40-ფუტიანი და ერთი 20-ფუტიანი კონტეინერი. მონტაჟი 10–25 დღეა, ფართობის მიხედვით.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>დამატებითი ინფორმაცია</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">შენიშვნები</label><textarea id="notlar" name="notlar" placeholder="ხაზები, ლოგო / ფერადი ზონები, სასურველი მიწოდების თარიღი…"></textarea></div>
+   <div class="full"><label for="dosya">გეგმა ან ფოტო</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>საკონტაქტო ინფორმაცია</legend>
+  <div class="grid">
+   <div><label for="ad">სახელი და გვარი <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">სახელი და გვარი სავალდებულოა.</div></div>
+   <div><label for="firma">კომპანია / ორგანიზაცია</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">ტელეფონი <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">ტელეფონის ნომერი სავალდებულოა.</div></div>
+   <div><label for="mail">ელ-ფოსტა <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">შეიყვანეთ სწორი ელ-ფოსტა.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>ვეთანხმები ჩემი პერსონალური მონაცემების დამუშავებას თურქეთის პერსონალურ მონაცემთა დაცვის კანონის (KVKK) შესაბამისად, შეთავაზების მოსამზადებლად და ჩემთან დასაკავშირებლად.</label><div class="err">გასაგრძელებლად საჭიროა თანხმობა.</div></div>
+  <button type="submit" id="go">მოთხოვნის გაგზავნა</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">თქვენი მოთხოვნა მიღებულია</h2>
+ <p id="dp">გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">ახალი მოთხოვნა</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f'),alan=$('alan'),en=$('en'),boy=$('boy');
+const calc=()=>{const a=parseFloat(en.value)*parseFloat(boy.value);if(a>0)alan.value=Math.round(a)};
+en.addEventListener('input',calc);boy.addEventListener('input',calc);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('.rq')||el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('change',e=>{if(e.target.name==='parke_tipi')e.target.closest('.rq').classList.remove('bad')});
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'მდებარეობა',salon_turu:'დარბაზის ტიპი',en_m:'სიგანე (მ)',boy_m:'სიგრძე (მ)',alan_m2:'ფართობი (მ²)',alt_zemin:'ქვესაფარი',kullanim_seviyesi:'გამოყენების დონე',parke_tipi:'პარკეტის ტიპი',montaj:'მონტაჟი',nakliye:'ტრანსპორტირება',notlar:'შენიშვნები',ad_soyad:'სახელი და გვარი',firma:'კომპანია',telefon:'ტელეფონი',eposta:'ელ-ფოსტა'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'მირჩიეთ';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='თქვენი მოთხოვნა მიღებულია';$('dp').textContent='გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='იგზავნება…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'მოთხოვნა ვერ გაიგზავნა':'გადახედვა: მოთხოვნა არ გაიგზავნა';
+  $('dp').textContent=CANLI?'მოთხოვნა ჩვენამდე ვერ მოვიდა. სცადეთ ცოტა ხანში ან გამოგვიგზავნეთ ქვემოთ მოცემული მონაცემები info@archvey.com-ზე ან WhatsApp-ით +90 541 689 56 70.':'ეს გვერდი ახლა სერვერთან არ არის დაკავშირებული. ფორმის გამოქვეყნების შემდეგ მოთხოვნები ავტომატურად გაიგზავნება. შეყვანილი მონაცემები ქვემოთაა.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='მოთხოვნის გაგზავნა';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

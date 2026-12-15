@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapalı Halı Saha – Yapım Süreci</title>
+<style>
+  :root { --ink:#1b1d1f; --muted:#5d6166; --accent:#c8a250; --line:rgba(0,0,0,.1); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; overflow:hidden; background:#e9edf0; font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); }
+  #stage { position:absolute; inset:0; }
+  canvas { display:block; }
+  .panel { position:absolute; left:24px; bottom:24px; width:min(440px, calc(100% - 48px)); background:rgba(255,255,255,.94); border-radius:14px; padding:18px 20px 16px; box-shadow:0 6px 24px rgba(0,0,0,.08); }
+  .kicker { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+  h2 { margin:4px 0 6px; font-size:22px; line-height:1.2; font-weight:650; }
+  p { margin:0; font-size:14.5px; line-height:1.55; color:var(--muted); min-height:45px; }
+  .bar { height:3px; background:var(--line); border-radius:2px; margin:14px 0 12px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); }
+  .ctrl { display:flex; align-items:center; gap:10px; }
+  .dots { display:flex; gap:6px; flex:1; flex-wrap:wrap; }
+  .dots button { width:24px; height:24px; border-radius:50%; border:1px solid #c9ced3; background:#fff; font:600 11px/1 inherit; color:var(--muted); cursor:pointer; padding:0; }
+  .dots button.done { background:#f3d6d4; border-color:#f3d6d4; color:var(--accent); }
+  .dots button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn { border:1px solid #c9ced3; background:#fff; border-radius:8px; height:32px; min-width:32px; padding:0 10px; cursor:pointer; font:600 13px inherit; color:var(--ink); display:grid; place-items:center; }
+  .btn:hover, .dots button:hover { border-color:#8d949b; }
+  .brand { position:absolute; right:22px; top:18px; font-size:12px; color:var(--muted); background:rgba(255,255,255,.8); padding:5px 10px; border-radius:6px; }
+  .fade { animation: fade .5s ease; }
+  @keyframes fade { from { opacity:0; transform:translateY(4px);} to { opacity:1; transform:none; } }
+  @media (max-width:600px){ .panel{ left:12px; bottom:12px; width:calc(100% - 24px); padding:14px; } h2{font-size:18px;} p{font-size:13.5px; min-height:0;} .brand{display:none;} }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="brand">30 × 50 m · 14 m · Çelik konstrüksiyon kapama</div>
+<div class="panel">
+  <div class="kicker" id="kick"></div>
+  <div id="txt"><h2 id="ttl"></h2><p id="dsc"></p></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="ctrl">
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="play" aria-label="Duraklat">❚❚</button>
+    <button class="btn" id="again" aria-label="Baştan oynat">↺</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const STEPS = [
+  { t:'Keşif ve ihtiyaç analizi', d:'Arazi ölçülür, saha yeri belirlenir. Saha ve kapama için teknik şartnameler hazırlanır.' },
+  { t:'Statik proje', d:'Yapı bilgisayarda 3B modellenir; kar, rüzgâr ve 1. derece deprem yüklerine göre boyutlandırılır.' },
+  { t:'Hafriyat ve çevre hatılı', d:'Saha köşeleri 90° gönyeye alınır, çevresine 80 × 70 cm betonarme hatıl dökülür.' },
+  { t:'Zemin altyapısı', d:'4 no mıcır serilip silindirle sıkıştırılır, üzerine 1 no mıcır serilerek mastara alınır.' },
+  { t:'Kolon temelleri', d:'Kapama ayakları için betonarme temeller dökülür, ankraj bulonları yerleştirilir.' },
+  { t:'Çelik montaj', d:'Fabrikada üretilip boyanan kafes makaslar sahada flanşlı birleşimlerle, kaynaksız monte edilir.' },
+  { t:'Sentetik çim serimi', d:'55 mm havlı sentetik çim serilir; silis kum ve SBR granül dolgu yapılır, çizgiler işlenir.' },
+  { t:'Saha donatıları', d:'4 m yüksekliğinde PVC kaplı tel örgü, FIFA ölçülü kaleler ve projektörler takılır.' },
+  { t:'Branda kaplama', d:'900 g/m² yüksek mukavemetli branda, istenen renk ve desende çelik iskelete gerilir.' },
+  { t:'Teslim', d:'30 × 50 m, 14 m yüksekliğinde, dört mevsim kullanılabilen kapalı spor alanı hazır.' },
+];
+const DUR = 5.0;            // her adımın süresi (sn)
+const L = 50, Wd = 30, H = 14, HALF = Wd/2, NF = 11, PW = 27, TOP = 0.6; // PW: saha zemini eni, TOP: mıcır üst kotu // boy, en, yükseklik, makas sayısı
+
+// ---------- sahne ----------
+const host = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.localClippingEnabled = true;
+host.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xe9edf0);
+scene.fog = new THREE.Fog(0xe9edf0, 120, 260);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 600);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.48; controls.minDistance = 25; controls.maxDistance = 180;
+controls.target.set(0, 5, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xa6a08f, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.75);
+sun.position.set(-40, 70, 45); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left:-45, right:45, top:45, bottom:-45, near:10, far:200 });
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshLambertMaterial({ color:0xc9c2ae }));
+ground.rotation.x = -Math.PI/2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
+
+const V = (x,y,z)=> new THREE.Vector3(x,y,z);
+const ease = t => t<0?0:t>1?1:t*t*(3-2*t);
+const seg = (t, a, b) => ease((t-a)/(b-a));   // adım içi alt aralık
+
+// ---------- 1. keşif: arazi sınırı ----------
+const outlineMat = new THREE.LineDashedMaterial({ color:0xc8a250, dashSize:1.2, gapSize:0.8, transparent:true });
+const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints([V(-HALF,0.05,-L/2),V(HALF,0.05,-L/2),V(HALF,0.05,L/2),V(-HALF,0.05,L/2)]), outlineMat);
+outline.computeLineDistances(); scene.add(outline);
+const pegs = new THREE.Group(); scene.add(pegs);
+[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([a,b])=>{
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,1.4,8), new THREE.MeshStandardMaterial({ color:0xc8a250 }));
+  p.position.set(a*HALF, 0.7, b*L/2); pegs.add(p);
+});
+
+// ---------- çerçeve profili (yarım) ----------
+const half = [ [15,0],[15,8],[13.8,11.2],[10,13.2],[5,13.85],[0,14] ];
+const prof = [...half.map(([x,y])=>[-x,y]), ...half.slice(0,-1).reverse()]; // soldan sağa
+// iç başlık: profile göre içe ötelenmiş
+function offset(pts, d){
+  return pts.map((p,i)=>{
+    const a = pts[Math.max(0,i-1)], b = pts[Math.min(pts.length-1,i+1)];
+    let tx = b[0]-a[0], ty = b[1]-a[1]; const l = Math.hypot(tx,ty); tx/=l; ty/=l;
+    let nx = ty, ny = -tx;                      // sağ normal (yapının içine)
+    if(i===0 || i===pts.length-1){ nx = p[0]<0 ? 1 : -1; ny = 0; }
+    return [p[0]+nx*d, i===0||i===pts.length-1 ? p[1] : p[1]+ny*d];
+  });
+}
+const inner = offset(prof, 0.9);
+
+// ---------- çelik elemanlar (instanced) ----------
+const unitCyl = new THREE.CylinderGeometry(1,1,1,6);
+const steelMat = new THREE.MeshStandardMaterial({ color:0x2f5a43, roughness:0.45, metalness:0.5 });
+const ghostMat = new THREE.MeshBasicMaterial({ color:0x6f7ef0, transparent:true, opacity:0.0, wireframe:false });
+const members = [];        // {a,b,r,order}
+const add = (a,b,r,order)=> members.push({a,b,r,order});
+const frameZ = i => -L/2 + i*L/(NF-1);
+for(let f=0; f<NF; f++){
+  const z = frameZ(f);
+  for(let i=0;i<prof.length-1;i++){
+    const o1=prof[i], o2=prof[i+1], i1=inner[i], i2=inner[i+1];
+    add(V(o1[0],o1[1],z), V(o2[0],o2[1],z), 0.07, f);
+    add(V(i1[0],i1[1],z), V(i2[0],i2[1],z), 0.06, f);
+    const n = Math.max(2, Math.round(Math.hypot(o2[0]-o1[0], o2[1]-o1[1]) / 1.3));
+    for(let k=0;k<=n;k++){
+      const t = k/n;
+      const po = V(o1[0]+(o2[0]-o1[0])*t, o1[1]+(o2[1]-o1[1])*t, z);
+      const pi = V(i1[0]+(i2[0]-i1[0])*t, i1[1]+(i2[1]-i1[1])*t, z);
+      add(po, pi, 0.03, f);                                         // dikme
+      if(k<n){ const t2=(k+1)/n; add(po, V(i1[0]+(i2[0]-i1[0])*t2, i1[1]+(i2[1]-i1[1])*t2, z), 0.025, f); } // diyagonal
+    }
+  }
+}
+// aşıklar ve kuşaklar (makaslar arası), çaprazlar
+const purlinPts = [];
+for(let i=0;i<prof.length-1;i++){
+  const o1=prof[i], o2=prof[i+1]; const n = Math.max(1, Math.round(Math.hypot(o2[0]-o1[0], o2[1]-o1[1]) / 2.2));
+  for(let k=0;k<n;k++){ const t=k/n; purlinPts.push([o1[0]+(o2[0]-o1[0])*t, o1[1]+(o2[1]-o1[1])*t]); }
+}
+purlinPts.push(prof[prof.length-1]);
+const purlinPtsUse = purlinPts.filter(p=>p[1]>0.8);
+for(let f=0; f<NF-1; f++){
+  const z1 = frameZ(f), z2 = frameZ(f+1);
+  purlinPtsUse.forEach(p=> add(V(p[0],p[1],z1), V(p[0],p[1],z2), 0.04, NF + f));
+  if(f===0 || f===NF-2 || f===Math.floor((NF-1)/2)){
+    for(let i=0;i<prof.length-1;i++){
+      const a=prof[i], b=prof[i+1];
+      add(V(a[0],a[1],z1), V(b[0],b[1],z2), 0.025, NF + f);
+      add(V(b[0],b[1],z1), V(a[0],a[1],z2), 0.025, NF + f);
+    }
+  }
+}
+members.sort((m,n)=> m.order - n.order);
+const MAXORD = members[members.length-1].order + 1;
+const steel = new THREE.InstancedMesh(unitCyl, steelMat, members.length);
+steel.castShadow = true; steel.receiveShadow = true;
+const ghost = new THREE.InstancedMesh(unitCyl, new THREE.MeshBasicMaterial({ color:0x5b6bd8, transparent:true, opacity:0 }), members.length);
+{
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = V(0,1,0);
+  members.forEach((mb, i)=>{
+    const dir = mb.b.clone().sub(mb.a); const len = dir.length();
+    q.setFromUnitVectors(up, dir.normalize());
+    m.compose(mb.a.clone().add(mb.b).multiplyScalar(0.5), q, V(mb.r, len, mb.r));
+    steel.setMatrixAt(i, m);
+    m.compose(mb.a.clone().add(mb.b).multiplyScalar(0.5), q, V(0.035, len, 0.035));
+    ghost.setMatrixAt(i, m);
+  });
+}
+scene.add(steel); scene.add(ghost);
+const countUpTo = ord => { let c=0; while(c<members.length && members[c].order < ord) c++; return c; };
+
+// ---------- 3. hafriyat + çevre hatılı ----------
+const pit = new THREE.Mesh(new THREE.BoxGeometry(Wd+4, 0.05, L+4), new THREE.MeshLambertMaterial({ color:0x8a6a4a }));
+pit.position.y = 0.0; pit.receiveShadow = true; scene.add(pit);
+const concreteMat = new THREE.MeshStandardMaterial({ color:0xbdbab3, roughness:0.95 });
+const hatil = new THREE.Group(); scene.add(hatil);
+[[0,-L/2-0.4, PW+1.6, 0.8],[0,L/2+0.4, PW+1.6, 0.8]].forEach(([x,z,w,d])=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.7,d),concreteMat); b.position.set(x,0.35,z); b.castShadow=b.receiveShadow=true; hatil.add(b); });
+[[-PW/2-0.4,0, 0.8, L],[PW/2+0.4,0, 0.8, L]].forEach(([x,z,w,d])=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(w,0.7,d),concreteMat); b.position.set(x,0.35,z); b.castShadow=b.receiveShadow=true; hatil.add(b); });
+
+// ---------- 4. mıcır katmanları ----------
+const stone1 = new THREE.Mesh(new THREE.BoxGeometry(PW, 1, L), new THREE.MeshLambertMaterial({ color:0x8d8f91 }));
+const stone2 = new THREE.Mesh(new THREE.BoxGeometry(PW, 1, L), new THREE.MeshLambertMaterial({ color:0xb4b5b3 }));
+stone1.receiveShadow = stone2.receiveShadow = true; scene.add(stone1); scene.add(stone2);
+const roller = new THREE.Group(); scene.add(roller);
+{ const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,2.2,20), new THREE.MeshStandardMaterial({ color:0xe0a21a, roughness:0.5 }));
+  drum.rotation.z = Math.PI/2; drum.position.y = 0.75; roller.add(drum);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2,1.3,2.4), new THREE.MeshStandardMaterial({ color:0xe0a21a, roughness:0.5 }));
+  body.position.set(0,1.2,-2); roller.add(body); roller.traverse(o=>o.castShadow=true); }
+
+// ---------- 5. temeller ----------
+const pads = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8,0.6,1.8), concreteMat, NF*2);
+pads.castShadow = pads.receiveShadow = true; scene.add(pads);
+const padPos = []; for(let f=0;f<NF;f++){ padPos.push(V(-14.55,0.3,frameZ(f))); padPos.push(V(14.55,0.3,frameZ(f))); }
+
+// ---------- 7. sentetik çim ----------
+function turfTexture(){
+  const c = document.createElement('canvas'); c.width = 600; c.height = 1000; const x = c.getContext('2d');
+  for(let i=0;i<10;i++){ x.fillStyle = i%2? '#2f8a3a' : '#2a7f35'; x.fillRect(0, i*100, 600, 100); }
+  x.strokeStyle = '#f4f4f0'; x.lineWidth = 6;
+  const m = 25; x.strokeRect(m, m, 600-2*m, 1000-2*m);
+  x.beginPath(); x.moveTo(m,500); x.lineTo(600-m,500); x.stroke();
+  x.beginPath(); x.arc(300,500,70,0,Math.PI*2); x.stroke();
+  [m, 1000-m].forEach((y,k)=>{ const s=k?-1:1; x.strokeRect(300-150, y, 300, 0); x.beginPath(); x.moveTo(150,y); x.lineTo(150,y+s*140); x.lineTo(450,y+s*140); x.lineTo(450,y); x.stroke(); x.beginPath(); x.arc(300, y+s*110, 4, 0, Math.PI*2); x.fill(); });
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+const turfClip = new THREE.Plane(V(0,0,-1), -L/2);
+const turf = new THREE.Mesh(new THREE.PlaneGeometry(PW, L), new THREE.MeshLambertMaterial({ map:turfTexture(), clippingPlanes:[turfClip] }));
+turf.rotation.x = -Math.PI/2; turf.position.y = TOP + 0.03; turf.receiveShadow = true; scene.add(turf);
+const turfRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,PW,20), new THREE.MeshLambertMaterial({ color:0x2a7f35 }));
+turfRoll.rotation.z = Math.PI/2; scene.add(turfRoll);
+
+// ---------- 8. tel örgü, kaleler, projektörler ----------
+function netTexture(){
+  const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  x.strokeStyle = 'rgba(40,60,50,0.9)'; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(0,32); x.lineTo(32,0); x.lineTo(64,32); x.lineTo(32,64); x.closePath(); x.stroke();
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+const netTex = netTexture();
+const fence = new THREE.Group(); scene.add(fence);
+[[0,-L/2+0.6,PW-1.2,0],[0,L/2-0.6,PW-1.2,0],[-PW/2+0.6,0,L-1.2,Math.PI/2],[PW/2-0.6,0,L-1.2,Math.PI/2]].forEach(([x,z,w,r])=>{
+  const t = netTex.clone(); t.needsUpdate = true; t.repeat.set(w/1.2, 4/1.2);
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w,4), new THREE.MeshBasicMaterial({ map:t, transparent:true, side:THREE.DoubleSide, depthWrite:false }));
+  p.position.set(x,2,z); p.rotation.y = r; fence.add(p);
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(r? 0.08:w, 0.08, r? w:0.08), steelMat); rail.position.set(x,4,z); fence.add(rail);
+});
+const goals = new THREE.Group(); scene.add(goals);
+const white = new THREE.MeshStandardMaterial({ color:0xffffff, roughness:0.4 });
+[-1,1].forEach(s=>{
+  const g = new THREE.Group(); const zg = s*(L/2-1.4);
+  [[-2.5,1],[2.5,1]].forEach(([x])=>{ const p=new THREE.Mesh(new THREE.BoxGeometry(0.12,2,0.12),white); p.position.set(x,1,zg); g.add(p); });
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(5.12,0.12,0.12),white); bar.position.set(0,2,zg); g.add(bar);
+  const net=new THREE.Mesh(new THREE.BoxGeometry(5,2,1.2), new THREE.MeshBasicMaterial({ color:0xffffff, wireframe:true, transparent:true, opacity:0.35 })); net.position.set(0,1,zg+s*0.6); g.add(net);
+  g.position.y = TOP; g.traverse(o=>o.castShadow=true); goals.add(g);
+});
+const lights = new THREE.Group(); scene.add(lights);
+const lampMat = new THREE.MeshStandardMaterial({ color:0x3a3d40, emissive:0xfff2c0, emissiveIntensity:0 });
+for(let f=1; f<NF-1; f+=2){ [-1,1].forEach(s=>{ const b=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.35,0.6),lampMat); b.position.set(s*13.9,9.5,frameZ(f)); b.rotation.z = s*0.5; lights.add(b); }); }
+
+// ---------- 9. branda ----------
+const outerSkin = offset(prof, -0.15);   // dış başlığın biraz dışı
+const skinClip = new THREE.Plane(V(0,0,-1), -L/2);
+function skinGeom(){
+  const pos=[], idx=[]; const z0 = -L/2-0.15, z1 = L/2+0.15;
+  outerSkin.forEach(([x,y])=>{ pos.push(x,y,z0, x,y,z1); });
+  for(let i=0;i<outerSkin.length-1;i++){ const a=i*2; idx.push(a,a+2,a+1, a+1,a+2,a+3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const skinMat = new THREE.MeshStandardMaterial({ color:0xf4f4f2, roughness:0.6, side:THREE.DoubleSide, transparent:true, opacity:0.93, clippingPlanes:[skinClip] });
+const skin = new THREE.Mesh(skinGeom(), skinMat); skin.castShadow = true; scene.add(skin);
+// kırmızı şerit: omuz bölgesi (her iki yanda)
+const redMat = new THREE.MeshStandardMaterial({ color:0xc8a250, roughness:0.6, side:THREE.DoubleSide, clippingPlanes:[skinClip], polygonOffset:true, polygonOffsetFactor:-2 });
+function bandGeom(i0,i1){
+  const pts = outerSkin.slice(i0,i1+1).map(([x,y])=>[x*1.003,y+0.01]); const pos=[], idx=[]; const z0=-L/2-0.16, z1=L/2+0.16;
+  pts.forEach(([x,y])=>pos.push(x,y,z0,x,y,z1)); for(let i=0;i<pts.length-1;i++){ const a=i*2; idx.push(a,a+2,a+1,a+1,a+2,a+3); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+const n = outerSkin.length;
+const band1 = new THREE.Mesh(bandGeom(1,2), redMat), band2 = new THREE.Mesh(bandGeom(n-3,n-2), redMat);
+scene.add(band1); scene.add(band2);
+// alın duvarları
+const capShape = new THREE.Shape(); outerSkin.forEach(([x,y],i)=> i? capShape.lineTo(x,y) : capShape.moveTo(x,y)); capShape.closePath();
+const capMat = new THREE.MeshStandardMaterial({ color:0xf4f4f2, roughness:0.6, side:THREE.DoubleSide, transparent:true, opacity:0.0 });
+const caps = [-1,1].map(s=>{ const m=new THREE.Mesh(new THREE.ShapeGeometry(capShape), capMat); m.position.z = s*(L/2+0.15); scene.add(m); return m; });
+
+// ---------- kamera rotası ----------
+const CAM = [
+  { r:95, h:60, a:-0.6, ty:0 },   // keşif
+  { r:85, h:38, a:-0.3, ty:6 },   // statik
+  { r:75, h:45, a: 0.2, ty:0 },   // hafriyat
+  { r:70, h:38, a: 0.6, ty:0 },   // altyapı
+  { r:68, h:34, a: 0.9, ty:1 },   // temel
+  { r:78, h:30, a: 1.3, ty:6 },   // çelik
+  { r:62, h:40, a: 1.8, ty:2 },   // çim
+  { r:58, h:22, a: 2.3, ty:4 },   // donatı
+  { r:80, h:30, a: 2.9, ty:6 },   // branda
+  { r:88, h:34, a: 3.6, ty:6 },   // teslim
+];
+let camAuto = true; controls.addEventListener('start', ()=>{ camAuto = false; });
+
+// ---------- durum ----------
+function apply(step, t){
+  const done = k => step > k, now = k => step === k;
+  const p = k => done(k) ? 1 : now(k) ? t : 0;
+
+  // 0 keşif
+  outlineMat.opacity = step <= 2 ? 1 : 0; outline.visible = step <= 2;
+  pegs.visible = step <= 1; pegs.children.forEach((c,i)=>{ c.scale.y = Math.max(0.001, seg(p(0), i*0.15, i*0.15+0.4)); c.position.y = 0.7*c.scale.y; });
+
+  // 1 statik model (hayalet)
+  const g1 = p(1);
+  ghost.visible = step >= 1 && step <= 5;
+  ghost.material.opacity = step === 1 ? 0.75*seg(t,0,0.5) : step <= 4 ? 0.18 : 0.18*(1-seg(t,0,0.6));
+
+  // 2 hafriyat + hatıl
+  const g2 = p(2);
+  pit.visible = g2 > 0; pit.scale.set(seg(g2,0,0.4)||0.001, 1, seg(g2,0,0.4)||0.001);
+  hatil.visible = g2 > 0.35; hatil.scale.y = Math.max(0.001, seg(g2,0.4,0.9));
+
+  // 3 mıcır + silindir
+  const g3 = p(3);
+  const h1 = 0.35*seg(g3,0,0.45), h2 = 0.25*seg(g3,0.5,0.85);
+  stone1.visible = h1>0.002; stone1.scale.y = Math.max(0.001,h1); stone1.position.y = h1/2;
+  stone2.visible = h2>0.002; stone2.scale.y = Math.max(0.001,h2); stone2.position.y = h1 + h2/2;
+  roller.visible = now(3) && t > 0.05 && t < 0.98;
+  if(roller.visible){ const u = (t*3)%1; const lane = Math.floor(t*3); roller.position.set(-9 + lane*9, h1+h2, -L/2+3 + (L-6)*(lane%2? 1-u : u)); roller.rotation.y = lane%2? Math.PI : 0; }
+
+  // 4 temeller
+  const g4 = p(4); const m4 = new THREE.Matrix4();
+  pads.visible = g4 > 0;
+  padPos.forEach((pp,i)=>{ const k = seg(g4, (i/padPos.length)*0.75, (i/padPos.length)*0.75+0.25); m4.compose(V(pp.x, 0.3*k, pp.z), new THREE.Quaternion(), V(1, Math.max(0.001,k), 1)); pads.setMatrixAt(i, m4); });
+  pads.instanceMatrix.needsUpdate = true;
+
+  // 5 çelik
+  const g5 = p(5);
+  steel.count = Math.floor(countUpTo(MAXORD * 1.0001 * g5) );
+  if(g5 >= 1) steel.count = members.length;
+  steel.visible = steel.count > 0;
+  ghost.count = members.length;
+
+  // 6 çim
+  const g6 = p(6); const zEdge = -L/2 + L*seg(g6,0,0.9);
+  turfClip.constant = zEdge; turf.visible = g6 > 0;
+  turfRoll.visible = now(6) && g6 < 0.92; turfRoll.position.set(0, TOP + 0.45, zEdge+0.4);
+  stone2.visible = stone2.visible && g6 < 1;
+
+  // 7 donatı
+  const g7 = p(7);
+  fence.visible = g7 > 0; fence.scale.y = Math.max(0.001, seg(g7,0,0.45)); fence.position.y = TOP;
+  goals.visible = g7 > 0.4; goals.children.forEach(g=> g.scale.setScalar(Math.max(0.001, seg(g7,0.4,0.65))));
+  lights.visible = g7 > 0.6; lampMat.emissiveIntensity = 1.4*seg(g7,0.7,0.95);
+
+  // 8 branda
+  const g8 = p(8);
+  const zs = -L/2 - 0.3 + (L+0.6)*seg(g8,0,0.8);
+  skinClip.constant = zs;
+  skin.visible = band1.visible = band2.visible = g8 > 0;
+  capMat.opacity = 0.93*seg(g8,0.8,1); caps.forEach(c=> c.visible = g8 > 0.8);
+}
+
+// ---------- oynatma ----------
+let step = 0, t = 0, hold = 0, playing = true, clock = new THREE.Clock();
+const dots = document.getElementById('dots');
+STEPS.forEach((s,i)=>{ const b=document.createElement('button'); b.textContent=i+1; b.title=s.t; b.onclick=()=>go(i); dots.appendChild(b); });
+function setText(){
+  document.getElementById('kick').textContent = `Adım ${step+1} / ${STEPS.length}`;
+  const box = document.getElementById('txt'); box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
+  document.getElementById('ttl').textContent = STEPS[step].t;
+  document.getElementById('dsc').textContent = STEPS[step].d;
+  [...dots.children].forEach((b,i)=>{ b.classList.toggle('on', i===step); b.classList.toggle('done', i<step); });
+}
+function go(i){ step = i; t = 0; camAuto = true; setText(); }
+const playBtn = document.getElementById('play');
+playBtn.onclick = ()=>{ playing = !playing; playBtn.textContent = playing ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', playing?'Duraklat':'Oynat'); };
+document.getElementById('again').onclick = ()=>{ go(0); if(!playing) playBtn.click(); };
+
+function resize(){ const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w,h); camera.aspect = w/h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(host); resize();
+
+const camPos = V(0,0,0), camTgt = V(0,5,0); let angle = CAM[0].a;
+function camGoal(){
+  const a = CAM[step], b = CAM[Math.min(step+1, CAM.length-1)], k = step === CAM.length-1 ? 0 : ease(Math.max(0,(t-0.7)/0.3));
+  const ang = a.a + (b.a-a.a)*k + (step===CAM.length-1 ? t*1.2 : 0);
+  const r = a.r + (b.r-a.r)*k, h = a.h + (b.h-a.h)*k, ty = a.ty + (b.ty-a.ty)*k;
+  return { pos: V(Math.sin(ang)*r, h, Math.cos(ang)*r), tgt: V(0, ty, 0) };
+}
+{ const g = camGoal(); camera.position.copy(g.pos); controls.target.copy(g.tgt); }
+
+setText();
+(function loop(){
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if(playing){
+    t += dt / DUR;
+    if(t >= 1){ if(step < STEPS.length-1){ step++; t = 0; setText(); } else { t = 1; hold += dt; if(hold > 3){ hold = 0; go(0); } } }
+  }
+  apply(step, Math.min(t,1));
+  document.getElementById('prog').style.width = ((step + Math.min(t,1)) / STEPS.length * 100) + '%';
+  if(camAuto){ const g = camGoal(); camera.position.lerp(g.pos, 0.04); controls.target.lerp(g.tgt, 0.04); }
+  controls.update(); renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>

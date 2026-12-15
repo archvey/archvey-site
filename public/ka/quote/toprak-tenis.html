@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>თიხის კორტის ფასის მოთხოვნა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: toprak tenis kortu — kiremit rengi antuka, beyaz PVC çizgiler
+   PICTURE: formun kendisi; başlıkta antuka zemin üzerinde kort çizgileri
+   COLOUR and TYPE: antuka kiremidi, beyaz çizgi, koyu yeşil çevre, sarı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f8f3f0,#16110f);--card:light-dark(#fff,#211a17);--ink:light-dark(#241a16,#f3ebe7);
+--mute:light-dark(#6d5f58,#b6a8a1);--line:light-dark(#e8ddd7,#3d322d);
+--court:light-dark(#a9442a,#cf5f3f);--court2:light-dark(#8b3620,#b04f33);--out:light-dark(#b8553a,#7c3522);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.sub{margin:10px 0 0 4px;padding-left:14px;border-left:3px solid var(--line)}
+.sys.two label small{margin-top:4px}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ka/quote/toprak-tenis.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/toprak-tenis.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/toprak-tenis.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/toprak-tenis.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/toprak-tenis.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/toprak-tenis.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Georgian",Barlow,system-ui,sans-serif!important}</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/toprak-tenis.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/toprak-tenis.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/toprak-tenis.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/toprak-tenis.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/toprak-tenis.html" hreflang="ka" lang="ka" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ka/index.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← ყველა ფორმა</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="0" y="0" width="900" height="300" fill="#1f5228" opacity=".0"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".28">
+   <rect x="80" y="30" width="740" height="240"/>
+   <line x1="80" y1="60" x2="820" y2="60"/><line x1="80" y1="240" x2="820" y2="240"/>
+   <line x1="250" y1="60" x2="250" y2="240"/><line x1="650" y1="60" x2="650" y2="240"/>
+   <line x1="250" y1="150" x2="650" y2="150"/>
+  </g>
+  <line x1="450" y1="20" x2="450" y2="280" stroke="#f2c230" stroke-width="4" opacity=".45"/>
+  <rect x="0" y="290" width="900" height="10" fill="#1f5228" opacity=".9"/>
+ </svg>
+ <div class="in">
+  <h1>ფასის მოთხოვნა თიხის ჩოგბურთის კორტისთვის</h1>
+  <p>აირჩიეთ კორტების რაოდენობა და სამუშაოები; ფასს დავთვლით სტანდარტული 18,60 × 36,60 მ კორტის მიხედვით.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="toprak-tenis-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="toprak-tenis-teklif-talebi"><input type="hidden" name="dil" value="ka">
+ <p class="hp"><label>დატოვეთ ცარიელი <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>კორტის ინფორმაცია</legend>
+  <div class="grid">
+   <div><label for="yer">პროექტის მდებარეობა (ქალაქი / ქვეყანა) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">პროექტის მდებარეობა სავალდებულოა.</div></div>
+   <div><label for="proje">ობიექტის / კლუბის სახელი</label><input type="text" id="proje" name="tesis_adi"></div>
+  </div>
+  <span class="lbl">კორტების რაოდენობა</span>
+  <div class="seg">
+   <input type="radio" name="kort_sayisi" id="n1" value="1" checked><label for="n1">1 კორტი</label>
+   <input type="radio" name="kort_sayisi" id="n2" value="2"><label for="n2">2 კორტი</label>
+   <input type="radio" name="kort_sayisi" id="n3" value="3"><label for="n3">3 კორტი</label>
+   <input type="radio" name="kort_sayisi" id="n4" value="4 ve üzeri"><label for="n4">4 და მეტი</label>
+  </div>
+  <span class="lbl">კორტის მდგომარეობა</span>
+  <div class="seg">
+   <input type="radio" name="kort_durumu" id="d1" value="Yeni kort" checked><label for="d1">ახალი კორტი</label>
+   <input type="radio" name="kort_durumu" id="d2" value="Mevcut kort yenileme"><label for="d2">არსებული კორტის განახლება</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>შეთავაზების მოცულობა</legend>
+  <p class="hint">კორტის საფარი ყველა შეთავაზებაშია: დრენაჟი, სარწყავი, გეოტექსტილი, 7 სმ პემზა, 5 სმ თიხა და PVC ხაზები. მონიშნეთ სხვა სასურველი პუნქტები.</p>
+  <div class="checks" style="grid-template-columns:minmax(0,1fr)">
+   <label class="ck"><input type="checkbox" name="kapsam" value="Altyapı süpervizörlüğü" checked>საძირკვლის სამუშაოების ზედამხედველობა <span style="color:var(--mute);font-weight:400">· რიგელის, საძირკვლისა და ღორღის სამუშაოების კონტროლი</span></label>
+   <label class="ck"><input type="checkbox" name="kapsam" value="Çevre demir imalatı ve tel örgü" checked id="cTel">პერიმეტრის ფოლადის ჩარჩო და მავთულბადე <span style="color:var(--mute);font-weight:400">· ჭანჭიკური სისტემა, 40×40 PVC-დაფარული ბადე</span></label>
+   <div class="sub" id="telOpt">
+    <div class="seg">
+     <input type="radio" name="kaplama" id="g1" value="Sıcak daldırma galvaniz" checked><label for="g1">ცხლად მოთუთიებული</label>
+     <input type="radio" name="kaplama" id="g2" value="Fırın boyalı"><label for="g2">ფხვნილოვანი შეღებვით</label>
+    </div>
+   </div>
+   <label class="ck"><input type="checkbox" name="kapsam" value="Aydınlatma" checked id="cIsik">განათება</label>
+   <div class="sub" id="isikOpt">
+    <div class="sys two">
+     <input type="radio" name="aydinlatma" id="a1" value="LED 460 W – ort. 550 lux – ITF"><label for="a1">პროფესიული LED · 550 ლუქსი<small>8 მ სიმაღლე · 460 W პროჟექტორები · 3 საფეხურიანი რეგულირება · ITF სტანდარტი</small></label>
+     <input type="radio" name="aydinlatma" id="a2" value="LED 185 W – ort. 300 lux – ITF"><label for="a2">პროფესიული LED · 300 ლუქსი<small>8 მ სიმაღლე · 185 W პროჟექტორები · ITF სტანდარტი</small></label>
+     <input type="radio" name="aydinlatma" id="a3" value="Metal halide 1000 W asimetrik"><label for="a3">მეტალჰალოგენური<small>7 მ სიმაღლე · 1000 W ასიმეტრიული სპეციალური სისტემა</small></label>
+     <input type="radio" name="aydinlatma" id="a4" value="Standart LED 6 × 200 W"><label for="a4">სტანდარტული LED<small>6 × 200 W · ეკონომიური</small></label>
+     <input type="radio" name="aydinlatma" id="a0" value="Öneri istiyorum" checked><label for="a0">მირჩიეთ<small>გამოყენების მიხედვით შემოგთავაზებთ</small></label>
+    </div>
+   </div>
+  </div>
+  <span class="lbl">აქსესუარები</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="aksesuar" value="Tenis direği ve ağı" checked>ჩოგბურთის ბოძები და ბადე</label>
+   <label class="ck"><input type="checkbox" name="aksesuar" value="2 adet oyuncu bankı (3 kişilik)" checked>მოთამაშეთა 2 სკამი (3-ადგილიანი)</label>
+   <label class="ck"><input type="checkbox" name="aksesuar" value="Hakem sandalyesi" checked>მსაჯის სკამი</label>
+   <label class="ck"><input type="checkbox" name="aksesuar" value="Saha bakım filesi" checked>კორტის მოვლის ბადე</label>
+   <label class="ck"><input type="checkbox" name="aksesuar" value="250 kg rulmanlı merdane" checked>250 კგ საკისრიანი სატკეპნი</label>
+  </div>
+  <label class="ck" style="margin-top:14px;max-width:360px"><input type="checkbox" name="nakliye" value="Evet">ტრანსპორტირებაც ჩართეთ შეთავაზებაში</label>
+  <p class="note">საძირკვლისთვის საჭირო ბეტონს, ღორღს, არმატურას, ყალიბს და ტექნიკას უზრუნველყოფს დამკვეთი. ფასები არ მოიცავს დღგ-ს, ტრანსპორტს, ჩვენი გუნდის მგზავრობის, საცხოვრებლისა და კვების ხარჯებს და განათების მთავარ კვების კაბელს. ზედამხედველობა შეზღუდულია 7 დღით თითო კორტზე.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>დამატებითი ინფორმაცია</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">შენიშვნები</label><textarea id="notlar" name="notlar" placeholder="წყლის წყარო / ტუმბო, სასურველი თარიღი, განსაკუთრებული მოთხოვნები…"></textarea></div>
+   <div class="full"><label for="dosya">სიტუაციური გეგმა ან ფოტო</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>საკონტაქტო ინფორმაცია</legend>
+  <div class="grid">
+   <div><label for="ad">სახელი და გვარი <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">სახელი და გვარი სავალდებულოა.</div></div>
+   <div><label for="firma">კომპანია / ორგანიზაცია</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">ტელეფონი <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">ტელეფონის ნომერი სავალდებულოა.</div></div>
+   <div><label for="mail">ელ-ფოსტა <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">შეიყვანეთ სწორი ელ-ფოსტა.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>ვეთანხმები ჩემი პერსონალური მონაცემების დამუშავებას თურქეთის პერსონალურ მონაცემთა დაცვის კანონის (KVKK) შესაბამისად, შეთავაზების მოსამზადებლად და ჩემთან დასაკავშირებლად.</label><div class="err">გასაგრძელებლად საჭიროა თანხმობა.</div></div>
+  <button type="submit" id="go">მოთხოვნის გაგზავნა</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">თქვენი მოთხოვნა მიღებულია</h2>
+ <p id="dp">გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">ახალი მოთხოვნა</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f');
+const box=(el,on)=>{el.hidden=!on;for(const i of el.querySelectorAll('input'))i.disabled=!on};
+const sync=()=>{box($('telOpt'),$('cTel').checked);box($('isikOpt'),$('cIsik').checked)};
+f.addEventListener('change',e=>{if(e.target.id==='cTel'||e.target.id==='cIsik')sync()});sync();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'მდებარეობა',tesis_adi:'ობიექტი',kort_sayisi:'კორტების რაოდენობა',kort_durumu:'კორტის მდგომარეობა',kapsam:'დამატებითი მოცულობა',kaplama:'ფოლადის დაფარვა',aydinlatma:'განათება',aksesuar:'აქსესუარები',nakliye:'ტრანსპორტირება',notlar:'შენიშვნები',ad_soyad:'სახელი და გვარი',firma:'კომპანია',telefon:'ტელეფონი',eposta:'ელ-ფოსტა'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'მირჩიეთ';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='თქვენი მოთხოვნა მიღებულია';$('dp').textContent='გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='იგზავნება…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'მოთხოვნა ვერ გაიგზავნა':'გადახედვა: მოთხოვნა არ გაიგზავნა';
+  $('dp').textContent=CANLI?'მოთხოვნა ჩვენამდე ვერ მოვიდა. სცადეთ ცოტა ხანში ან გამოგვიგზავნეთ ქვემოთ მოცემული მონაცემები info@archvey.com-ზე ან WhatsApp-ით +90 541 689 56 70.':'ეს გვერდი ახლა სერვერთან არ არის დაკავშირებული. ფორმის გამოქვეყნების შემდეგ მოთხოვნები ავტომატურად გაიგზავნება. შეყვანილი მონაცემები ქვემოთაა.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='მოთხოვნის გაგზავნა';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();sync();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

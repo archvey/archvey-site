@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pitch Enclosure Quote Request</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: çelik konstrüksiyonlu membran saha kapama — kemerli beyaz örtü, galvaniz kemer kirişleri
+   PICTURE: formun kendisi; başlık bandında saha üstünde kemerli örtü silueti
+   COLOUR and TYPE: gece mavisi bant, beyaz membran, saha yeşili, sarı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f2,#101410);--card:light-dark(#fff,#191f19);--ink:light-dark(#18201a,#ecf2ec);
+--mute:light-dark(#5e6a60,#a6b3a8);--line:light-dark(#dce4dc,#2f3a30);
+--court:light-dark(#2f7a3c,#3f9150);--court2:light-dark(#256431,#327a41);--out:light-dark(#2d4458,#1c2b38);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/en/quote/saha-kapama.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/saha-kapama.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/saha-kapama.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/saha-kapama.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/saha-kapama.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/saha-kapama.html">
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/en/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/saha-kapama.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/saha-kapama.html" hreflang="en" lang="en" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/saha-kapama.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/saha-kapama.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/saha-kapama.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/en/quote.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← All quote forms</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M60 300 V220 Q450 -40 840 220 V300 Z" fill="#fff" opacity=".14"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".45">
+   <path d="M60 220 Q450 -40 840 220"/>
+   <path d="M60 220 V300 M840 220 V300"/>
+   <path d="M190 300 V150 M320 300 V102 M450 300 V90 M580 300 V102 M710 300 V150"/>
+  </g>
+  <rect x="0" y="288" width="900" height="12" fill="#3d8a4a" opacity=".8"/>
+  <rect x="0" y="286" width="900" height="3" fill="#f2c230" opacity=".8"/>
+ </svg>
+ <div class="in">
+  <h1>Quote request for a pitch enclosure (steel structure)</h1>
+  <p>Share your pitch’s dimensions and location; we will choose a system to suit the snow load and your budget and send you a quote soon.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="saha-kapama-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="saha-kapama-teklif-talebi"><input type="hidden" name="dil" value="en">
+ <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>Contact details</legend>
+  <p class="hint">Let us know who should receive the quote and where.</p>
+  <div class="grid">
+   <div><label for="ad">Full name <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">Full name is required.</div></div>
+   <div><label for="firma">Company / organisation</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">Phone <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">Phone number is required.</div></div>
+   <div><label for="mail">Email <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">Enter a valid email address.</div></div>
+  </div>
+ </fieldset>
+
+<fieldset>
+  <legend>Court / pitch details</legend>
+  <p class="hint">Location and dimensions of the pitch.</p>
+  <div class="grid">
+   <div><label for="yer">Project location (city / country) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">Project location is required.</div></div>
+   <div><label for="tur">Court / pitch type</label>
+    <select id="tur" name="saha_turu">
+     <option value="Halı saha">5-a-side pitch</option><option value="Futbol sahası">Football pitch</option><option value="Mini saha / okul sahası">Mini pitch / school pitch</option><option value="Çok amaçlı saha">Multi-purpose court</option><option value="Tenis kortu">Tennis court</option><option value="Basketbol / voleybol sahası">Basketball / volleyball court</option><option value="Diğer">Other</option>
+    </select></div>
+   <div class="full"><label for="alan">Pitch area <span class="req">*</span></label>
+    <div class="dims" style="margin:0 0 8px">Short side × long side:
+     <input type="number" id="en" name="en_m" min="0" step="0.1" aria-label="Short side (m)" placeholder="short (m)"> ×
+     <input type="number" id="boy" name="boy_m" min="0" step="0.1" aria-label="Long side (m)" placeholder="long (m)">
+    </div>
+    <div class="unit"><input type="number" id="alan" name="alan_m2" min="1" step="1" inputmode="numeric" placeholder="e.g. 800" required><span>m²</span></div>
+    <div class="err">Enter the area in m² or type the width and length.</div></div>
+   <div class="full"><label for="durum">Pitch status</label>
+    <select id="durum" name="saha_durumu">
+     <option value="Mevcut saha, üzeri kapatılacak">Existing pitch, to be covered</option><option value="Yeni saha yapılacak">New pitch to be built</option><option value="Bilmiyorum">I don’t know</option>
+    </select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Enclosure system</legend>
+  <p class="hint">Both ranges use a hot-dip galvanised steel structure. Choose the range first, then the snow load rating.</p>
+  <span class="lbl" style="margin-top:0">Range</span>
+  <div class="sys two">
+   <input type="radio" name="seri" id="r1" value="Full Canopy Cover" checked><label for="r1">Full Canopy Cover<small>730 g/m² European membrane · sliding side walls · wire mesh and ceiling net included · eaves ~5 m, centre ~10.6 m</small></label>
+   <input type="radio" name="seri" id="r2" value="Standard Cover System"><label for="r2">Standard Cover System<small>650 g/m² local membrane · folding or fixed side walls · 2 doors · eaves ~4 m, centre ~8.1 m · more economical</small></label>
+  </div>
+  <span class="lbl">Snow load rating</span>
+  <div class="sys two">
+   <input type="radio" name="model" id="k1" value="Standart (40 kg/m²)"><label for="k1">Standard<small>Snow load 40 kg/m² · mild climates</small></label>
+   <input type="radio" name="model" id="k2" value="Pro (75 kg/m²)"><label for="k2">Pro<small>Snow load 75 kg/m² · moderate snow</small></label>
+   <input type="radio" name="model" id="k3" value="Reinforced (150 kg/m²)"><label for="k3">Reinforced<small>Snow load 150 kg/m² · heavy-snow regions</small></label>
+   <input type="radio" name="model" id="k0" value="Öneri istiyorum" checked><label for="k0">Recommend for me<small>We’ll recommend based on your location’s snow load</small></label>
+  </div>
+  <div id="std" hidden>
+   <span class="lbl">Side walls</span>
+   <div class="seg">
+    <input type="radio" name="yan_cephe" id="y1" value="Manuel katlanır" checked disabled><label for="y1">Manual folding</label>
+    <input type="radio" name="yan_cephe" id="y2" value="Sabit" disabled><label for="y2">Fixed</label>
+   </div>
+   <span class="lbl">Optional</span>
+   <div class="checks">
+    <label class="ck"><input type="checkbox" name="opsiyon" value="PVC kaplı tel örgü" disabled>PVC-coated wire mesh</label>
+    <label class="ck"><input type="checkbox" name="opsiyon" value="Tavan filesi" disabled>Ceiling net</label>
+   </div>
+  </div>
+  <span class="lbl">Extra door</span>
+  <div class="seg">
+   <input type="radio" name="kapi" id="p1" value="Standart kapı sayısı yeterli" checked><label for="p1">Standard number is enough</label>
+   <input type="radio" name="kapi" id="p2" value="Ek kapı istiyorum"><label for="p2">I want extra doors</label>
+  </div>
+  <span class="lbl">Delivery terms</span>
+  <div class="seg">
+   <input type="radio" name="teslim" id="t1" value="Sadece malzeme (fabrika teslim)"><label for="t1">Materials only (ex-works)</label>
+   <input type="radio" name="teslim" id="t2" value="Malzeme + kurulum süpervizörü" checked><label for="t2">Materials + installation supervisor</label>
+  </div>
+  <label class="ck" style="margin-top:10px;max-width:340px"><input type="checkbox" name="nakliye" value="Evet">Include shipping in the quote</label>
+  <p class="note">The ex-works price excludes shipping and installation. For the supervisor service, travel, accommodation, meals and crane costs are covered separately.</p>
+  <span class="lbl">Also include these in the quote</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Zemin kaplaması (suni çim vb.)">Surface / flooring</label>
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Aydınlatma">Lighting</label>
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Ekipman (kale, kale filesi vb.)">Equipment (goals, nets, etc.)</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Additional information</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">Notes</label><textarea id="notlar" name="notlar" placeholder="Height requirement, door positions, ground / foundation condition, desired date…"></textarea></div>
+   <div class="full"><label for="dosya">Plan or photo</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div id="kv"><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>I consent to my personal data being processed under Turkey’s Personal Data Protection Law (KVKK) to prepare a quote and contact me.</label><div class="err">Consent is required to continue.</div></div>
+  <button type="submit" id="go">Send quote request</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">Your request has been received</h2>
+ <p id="dp">Thank you. Our team will contact you shortly.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">New request</button>
+</div>
+</main>
+
+<script>
+{
+const f=document.getElementById('f'),alan=document.getElementById('alan'),en=document.getElementById('en'),boy=document.getElementById('boy');
+const calc=()=>{const x=parseFloat(en.value),y=parseFloat(boy.value);if(x>0&&y>0)alan.value=Math.round(x*y)};
+en.addEventListener('input',calc);boy.addEventListener('input',calc);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const box=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  box.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const stdBox=document.getElementById('std');
+const setSeri=()=>{const s=document.getElementById('r2').checked;stdBox.hidden=!s;for(const i of stdBox.querySelectorAll('input'))i.disabled=!s};
+for(const r of f.querySelectorAll('input[name=seri]'))r.addEventListener('change',setSeri);
+setSeri();
+const L={ad_soyad:'Full name',firma:'Company',telefon:'Phone',eposta:'Email',konum:'Location',saha_turu:'Court / pitch type',en_m:'Short side (m)',boy_m:'Long side (m)',alan_m2:'Area (m²)',saha_durumu:'Pitch status',seri:'Range',model:'Snow load',yan_cephe:'Side walls',opsiyon:'Options',kapi:'Doors',teslim:'Delivery terms',nakliye:'Shipping',ek_teklif:'Also quote',notlar:'Notes'};
+
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'Recommend for me';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{document.getElementById('dh').textContent='Your request has been received';document.getElementById('dp').textContent='Thank you. Our team will contact you shortly.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=document.getElementById('go');go.disabled=true;go.textContent='Sending…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ document.getElementById('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);document.getElementById('dh').textContent=CANLI?'Your request could not be sent':'Preview: request not sent';
+  document.getElementById('dp').textContent=CANLI?'Your request did not reach us. Please try again shortly, or send the details below to info@archvey.com or WhatsApp +90 541 689 56 70.':'This page is not connected to a server right now. Once the form is live on the website, requests are delivered automatically. Your entries are shown below.'}
+ f.style.display='none';document.getElementById('done').style.display='block';
+ go.disabled=false;go.textContent='Send quote request';window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('again').addEventListener('click',()=>{f.reset();setSeri();document.getElementById('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

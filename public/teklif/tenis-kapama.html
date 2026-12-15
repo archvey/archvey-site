@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenis Kortu Kapama Teklif Talebi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: çelik konstrüksiyonlu membran saha kapama — kemerli beyaz örtü, galvaniz kemer kirişleri
+   PICTURE: formun kendisi; başlık bandında saha üstünde kemerli örtü silueti
+   COLOUR and TYPE: gece mavisi bant, beyaz membran, saha yeşili, sarı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f2,#101410);--card:light-dark(#fff,#191f19);--ink:light-dark(#18201a,#ecf2ec);
+--mute:light-dark(#5e6a60,#a6b3a8);--line:light-dark(#dce4dc,#2f3a30);
+--court:light-dark(#2f7a3c,#3f9150);--court2:light-dark(#256431,#327a41);--out:light-dark(#2d4458,#1c2b38);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/teklif/tenis-kapama.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/tenis-kapama.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/tenis-kapama.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/tenis-kapama.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/tenis-kapama.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/tenis-kapama.html">
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/tenis-kapama.html" hreflang="tr" lang="tr" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/tenis-kapama.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/tenis-kapama.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/tenis-kapama.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/tenis-kapama.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/teklif.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← Tüm teklif formları</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M60 300 V220 Q450 -40 840 220 V300 Z" fill="#fff" opacity=".14"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".45">
+   <path d="M60 220 Q450 -40 840 220"/>
+   <path d="M60 220 V300 M840 220 V300"/>
+   <path d="M190 300 V150 M320 300 V102 M450 300 V90 M580 300 V102 M710 300 V150"/>
+  </g>
+  <rect x="0" y="288" width="900" height="12" fill="#1f5d96" opacity=".85"/>
+  <rect x="0" y="286" width="900" height="3" fill="#f2c230" opacity=".8"/>
+ </svg>
+ <div class="in">
+  <h1>Tenis kortu kapama için teklif talebi</h1>
+  <p>Kort sayısını ve konumunuzu paylaşın; kar yüküne uygun modeli belirleyip size en kısa sürede fiyat teklifi iletelim.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="tenis-kapama-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="tenis-kapama-teklif-talebi"><input type="hidden" name="dil" value="tr">
+ <p class="hp"><label>Boş bırakın <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>İletişim bilgileri</legend>
+  <p class="hint">Teklifi kime ve nereye göndereceğimizi bilelim.</p>
+  <div class="grid">
+   <div><label for="ad">Ad soyad <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">Ad soyad gerekli.</div></div>
+   <div><label for="firma">Firma / kurum</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">Telefon <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">Telefon numarası gerekli.</div></div>
+   <div><label for="mail">E-posta <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">Geçerli bir e-posta girin.</div></div>
+  </div>
+ </fieldset>
+
+<fieldset>
+  <legend>Kort bilgileri</legend>
+  <p class="hint">Kaç kortun kapatılacağını seçin; ölçüler standart kort boyutlarına göredir.</p>
+  <div class="grid">
+   <div class="full"><label for="yer">Proje konumu (il / ülke) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">Proje konumu gerekli.</div></div>
+  </div>
+  <span class="lbl">Kort sayısı</span>
+  <div class="sys two">
+   <input type="radio" name="kort_sayisi" id="n1" value="1 kort (18,5 × 36,5 m)" checked><label for="n1">1 kort<small>18,5 × 36,5 m</small></label>
+   <input type="radio" name="kort_sayisi" id="n2" value="2 kort (36,5 × 37,0 m)"><label for="n2">2 kort<small>36,5 × 37,0 m</small></label>
+   <input type="radio" name="kort_sayisi" id="n3" value="3 kort (36,5 × 55,5 m)"><label for="n3">3 kort<small>36,5 × 55,5 m</small></label>
+   <input type="radio" name="kort_sayisi" id="n4" value="4 ve üzeri / özel ölçü"><label for="n4">4 ve üzeri / özel ölçü<small>Ölçüleri notlara yazın</small></label>
+  </div>
+  <p class="hint" style="margin:10px 0 0">Yaklaşık yükseklikler: kenarda 5,0 m, orta açıklıkta 10,4 m.</p>
+  <div class="grid" style="margin-top:18px">
+   <div class="full"><label for="durum">Kort durumu</label>
+    <select id="durum" name="saha_durumu">
+     <option value="Mevcut kort, üzeri kapatılacak">Mevcut kort, üzeri kapatılacak</option><option value="Yeni kort yapılacak">Yeni kort yapılacak</option><option value="Bilmiyorum">Bilmiyorum</option>
+    </select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Kapama sistemi</legend>
+  <p class="hint">Sıcak daldırma galvaniz çelik konstrüksiyon, 730 g/m² membran örtü, tel örgü, tavan filesi ve sürgülü yan cephe her modelde standarttır. Modeller kar yükü dayanımına göre ayrılır.</p>
+  <div class="sys two">
+   <input type="radio" name="model" id="k1" value="Full Canopy Cover"><label for="k1">Full Canopy Cover<small>Kar yükü 40 kg/m² · ılıman bölgeler</small></label>
+   <input type="radio" name="model" id="k2" value="Full Canopy Cover Pro"><label for="k2">Full Canopy Cover Pro<small>Kar yükü 75 kg/m² · orta düzey kar</small></label>
+   <input type="radio" name="model" id="k3" value="Full Canopy Cover Reinforced"><label for="k3">Full Canopy Cover Reinforced<small>Kar yükü 150 kg/m² · yoğun kar alan bölgeler</small></label>
+   <input type="radio" name="model" id="k0" value="Öneri istiyorum" checked><label for="k0">Öneri istiyorum<small>Konumunuzun kar yüküne göre biz önerelim</small></label>
+  </div>
+  <span class="lbl">Kapı sayısı</span>
+  <div class="seg">
+   <input type="radio" name="kapi" id="p1" value="1 (standart)" checked><label for="p1">1 (standart)</label>
+   <input type="radio" name="kapi" id="p2" value="2"><label for="p2">2</label>
+   <input type="radio" name="kapi" id="p3" value="3 ve üzeri"><label for="p3">3 ve üzeri</label>
+  </div>
+  <span class="lbl">Teslim şekli</span>
+  <div class="seg">
+   <input type="radio" name="teslim" id="t1" value="Sadece malzeme (fabrika teslim)"><label for="t1">Sadece malzeme (fabrika teslim)</label>
+   <input type="radio" name="teslim" id="t2" value="Malzeme + kurulum süpervizörü" checked><label for="t2">Malzeme + kurulum süpervizörü</label>
+  </div>
+  <label class="ck" style="margin-top:10px;max-width:340px"><input type="checkbox" name="nakliye" value="Evet">Nakliye de teklife eklensin</label>
+  <p class="note">Fabrika teslim fiyata nakliye ve montaj dahil değildir. Süpervizör hizmetinde yol, konaklama, yemek ve vinç giderleri ayrıca karşılanır.</p>
+  <span class="lbl">Bunlar da teklife eklensin</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Kort zemin kaplaması (akrilik vb.)">Kort zemin kaplaması</label>
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Aydınlatma">Aydınlatma</label>
+   <label class="ck"><input type="checkbox" name="ek_teklif" value="Tenis ekipmanı (direk, file vb.)">Tenis ekipmanı (direk, file)</label>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Ek bilgiler</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">Notlar</label><textarea id="notlar" name="notlar" placeholder="Yükseklik isteği, kapı yerleri, zemin / temel durumu, istenen tarih…"></textarea></div>
+   <div class="full"><label for="dosya">Plan veya fotoğraf</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div id="kv"><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>Kişisel verilerimin teklif hazırlanması ve benimle iletişime geçilmesi amacıyla KVKK kapsamında işlenmesini kabul ediyorum.</label><div class="err">Devam etmek için onay gerekli.</div></div>
+  <button type="submit" id="go">Teklif talebini gönder</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">Talebiniz alındı</h2>
+ <p id="dp">Teşekkürler. Ekibimiz en kısa sürede sizinle iletişime geçecek.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">Yeni talep</button>
+</div>
+</main>
+
+<script>
+{
+const f=document.getElementById('f');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const box=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  box.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={ad_soyad:'Ad soyad',firma:'Firma',telefon:'Telefon',eposta:'E-posta',konum:'Konum',kort_sayisi:'Kort sayısı',saha_durumu:'Kort durumu',model:'Model',kapi:'Kapı sayısı',teslim:'Teslim şekli',nakliye:'Nakliye',ek_teklif:'Ek teklif',notlar:'Notlar'};
+
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(v)}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{document.getElementById('dh').textContent='Talebiniz alındı';document.getElementById('dp').textContent='Teşekkürler. Ekibimiz en kısa sürede sizinle iletişime geçecek.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=document.getElementById('go');go.disabled=true;go.textContent='Gönderiliyor…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ document.getElementById('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);document.getElementById('dh').textContent=CANLI?'Talebiniz gönderilemedi':'Önizleme: talep gönderilmedi';
+  document.getElementById('dp').textContent=CANLI?'Talebiniz bize ulaşmadı. Lütfen birazdan tekrar deneyin ya da aşağıdaki bilgileri info@archvey.com adresine veya WhatsApp +90 541 689 56 70 numarasına gönderin.':'Bu sayfa şu an bir sunucuya bağlı değil. Form sitenizde (ör. Netlify) yayınlandığında talepler otomatik olarak iletilir. Girilen bilgiler aşağıda.'}
+ f.style.display='none';document.getElementById('done').style.display='block';
+ go.disabled=false;go.textContent='Teklif talebini gönder';window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('again').addEventListener('click',()=>{f.reset();document.getElementById('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

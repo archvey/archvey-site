@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demande de devis – éclairage de stade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: gece maçı — dört köşede ışık direkleri, sahaya düşen ışık konileri
+   PICTURE: formun kendisi; başlıkta gece mavisi üzerinde direkler ve ışık huzmeleri
+   COLOUR and TYPE: gece laciverti, projektör sarısı, saha yeşili şerit; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f7,#0f131a);--card:light-dark(#fff,#182030);--ink:light-dark(#151c28,#e9eef6);
+--mute:light-dark(#5c6778,#a5b0c0);--line:light-dark(#dbe1ea,#2c3647);
+--court:light-dark(#1f4f8f,#3b74c4);--court2:light-dark(#173e72,#2f62a8);--out:light-dark(#0f1a2b,#0a1220);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.sys.lux{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sys.lux label b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;margin-bottom:2px}
+.sys.lux label b span{font-size:18px;margin-left:2px}
+.sys .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--acc);color:#151c28;border-radius:99px;padding:1px 8px;margin:2px 0 4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lists div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14px}
+.lists h4{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.lists ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:600px){.sys.lux,.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/fr/devis/aydinlatma.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/aydinlatma.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/aydinlatma.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/aydinlatma.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/aydinlatma.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/aydinlatma.html">
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/fr/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/aydinlatma.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/aydinlatma.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/aydinlatma.html" hreflang="fr" lang="fr" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/aydinlatma.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/aydinlatma.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/fr/devis.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← Tous les formulaires</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c230" stop-opacity=".35"/><stop offset="1" stop-color="#f2c230" stop-opacity="0"/></linearGradient></defs>
+  <g fill="url(#bm)"><path d="M14 40 L124 300 L424 300Z"/><path d="M886 40 L476 300 L776 300Z"/></g>
+  <g fill="#c9d3e2" opacity=".55"><rect x="10" y="40" width="8" height="260"/><rect x="882" y="40" width="8" height="260"/></g>
+  <g fill="#f2c230"><rect x="-6" y="26" width="9" height="9" rx="2"/><rect x="6" y="26" width="9" height="9" rx="2"/><rect x="18" y="26" width="9" height="9" rx="2"/><rect x="30" y="26" width="9" height="9" rx="2"/><rect x="852" y="26" width="9" height="9" rx="2"/><rect x="864" y="26" width="9" height="9" rx="2"/><rect x="876" y="26" width="9" height="9" rx="2"/><rect x="888" y="26" width="9" height="9" rx="2"/></g>
+  <rect x="0" y="288" width="900" height="12" fill="#2f7a3c" opacity=".85"/>
+ </svg>
+ <div class="in">
+  <h1>Demande de devis pour système d’éclairage de stade</h1>
+  <p>Choisissez le niveau d’éclairage et le type de projecteur ; nous calculerons mâts, projecteurs et armoires et vous enverrons un devis.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="stadyum-aydinlatma-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="stadyum-aydinlatma-teklif-talebi"><input type="hidden" name="dil" value="fr">
+ <p class="hp"><label>Laisser vide <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>Informations sur le terrain</legend>
+  <div class="grid">
+   <div><label for="yer">Lieu du projet (ville / pays) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">Le lieu du projet est obligatoire.</div></div>
+   <div><label for="proje">Nom du stade / site</label><input type="text" id="proje" name="proje_adi"></div>
+   <div class="full"><label>Dimensions du terrain</label>
+    <div class="dims" style="margin:0">Largeur × longueur :
+     <input type="number" id="en" name="en_m" min="0" step="0.1" aria-label="Largeur (m)" value="72"> ×
+     <input type="number" id="boy" name="boy_m" min="0" step="0.1" aria-label="Longueur (m)" value="110"> m
+    </div></div>
+  </div>
+  <span class="lbl">Y a-t-il une piste d’athlétisme autour du terrain ?</span>
+  <div class="seg">
+   <input type="radio" name="atletizm_pisti" id="p0" value="Yok" checked><label for="p0">Non</label>
+   <input type="radio" name="atletizm_pisti" id="p1" value="Var"><label for="p1">Oui</label>
+  </div>
+  <p class="hint" style="margin:8px 0 0">Avec une piste d’athlétisme, les mâts sont plus éloignés et davantage de projecteurs sont nécessaires.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>Niveau d’éclairage</legend>
+  <p class="hint">Choisissez le niveau adapté à votre usage. Tous les systèmes comptent 4 mâts et sont dimensionnés pour un vent de 160 km/h.</p>
+  <div class="sys lux"><input type="radio" name="aydinlatma_seviyesi" id="l250" value="250 lux – Amatör / antrenman"><label for="l250"><b>250<span>lux</span></b><span class="tag">Amateur / entraînement</span><small>Foot à 5, ligue amateur · 4 mâts · 20 m</small></label><input type="radio" name="aydinlatma_seviyesi" id="l500" value="500 lux – FIFA antrenman"><label for="l500"><b>500<span>lux</span></b><span class="tag">Entraînement FIFA</span><small>Terrains d’entraînement · 4 mâts · 20 m</small></label><input type="radio" name="aydinlatma_seviyesi" id="l1000" value="1000 lux – FIFA Level D"><label for="l1000"><b>1000<span>lux</span></b><span class="tag">FIFA Level D</span><small>Matchs de championnat national · 4 mâts · 30 m</small></label><input type="radio" name="aydinlatma_seviyesi" id="l1250" value="1250 lux – FIFA Level C"><label for="l1250"><b>1250<span>lux</span></b><span class="tag">FIFA Level C</span><small>Matchs de première division · 4 mâts · 35 m</small></label><input type="radio" name="aydinlatma_seviyesi" id="l2000" value="2000 lux – FIFA Level B"><label for="l2000"><b>2000<span>lux</span></b><span class="tag">FIFA Level B</span><small>Matchs internationaux, retransmission TV · 4 mâts · 35 m</small></label><input type="radio" name="aydinlatma_seviyesi" id="l0" value="Öneri istiyorum" checked><label for="l0"><b style="font-size:24px;padding:3px 0">?</b><span class="tag" style="background:var(--line)">Je ne sais pas</span><small>Nous conseillons selon l’usage et le budget</small></label></div>
+  <span class="lbl">Type de projecteur</span>
+  <div class="seg">
+   <input type="radio" name="projektor_tipi" id="r1" value="LED"><label for="r1">LED</label>
+   <input type="radio" name="projektor_tipi" id="r2" value="Metal halide"><label for="r2">Halogénures métalliques</label>
+   <input type="radio" name="projektor_tipi" id="r0" value="Öneri istiyorum" checked><label for="r0">Je souhaite une recommandation</label>
+  </div>
+  <p class="hint" style="margin:8px 0 0">Le LED consomme moins d’énergie ; l’investissement initial est plus élevé que les halogénures métalliques.</p>
+  <div class="lists">
+   <div><h4>Inclus dans le devis</h4><ul><li>Mâts et projecteurs</li><li>Armoire principale et coffrets de mâts</li><li>Câbles</li><li>Paratonnerres</li><li>Pose</li></ul></div>
+   <div><h4>Non inclus dans le devis</h4><ul><li>Câble d’alimentation principal</li><li>Fondations des mâts et tranchées de câbles</li><li>Groupe électrogène / transformateur</li><li>Grue et transport</li><li>Déplacement, hébergement et repas de l’équipe de pose</li></ul></div>
+  </div>
+  <span class="lbl">Transformateur / groupe électrogène</span>
+  <div class="seg">
+   <input type="radio" name="enerji" id="e1" value="Yeterli trafo / jeneratör var"><label for="e1">Oui</label>
+   <input type="radio" name="enerji" id="e2" value="Yok, yapılacak"><label for="e2">Aucun, à prévoir</label>
+   <input type="radio" name="enerji" id="e0" value="Bilmiyorum" checked><label for="e0">Je ne sais pas</label>
+  </div>
+  <label class="ck" style="margin-top:14px;max-width:360px"><input type="checkbox" name="nakliye" value="Evet">Inclure le transport dans le devis</label>
+  <p class="note">La fabrication prend 6 à 12 semaines selon le niveau, la pose 2 à 8 semaines. 2 à 3 techniciens de notre équipe viennent pour la pose ; 6 aides sont nécessaires sur place.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>Informations complémentaires</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">Remarques</label><textarea id="notlar" name="notlar" placeholder="Besoins de retransmission TV, mâts existants, date souhaitée…"></textarea></div>
+   <div class="full"><label for="dosya">Plan de masse ou photo</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>Coordonnées</legend>
+  <div class="grid">
+   <div><label for="ad">Nom et prénom <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">Le nom est obligatoire.</div></div>
+   <div><label for="firma">Société / organisme</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">Téléphone <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">Le numéro de téléphone est obligatoire.</div></div>
+   <div><label for="mail">E-mail <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">Saisissez une adresse e-mail valide.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>J’accepte le traitement de mes données personnelles, conformément à la loi turque sur la protection des données (KVKK), pour l’établissement du devis et pour être recontacté.</label><div class="err">Votre accord est nécessaire pour continuer.</div></div>
+  <button type="submit" id="go">Envoyer la demande de devis</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">Votre demande a bien été reçue</h2>
+ <p id="dp">Merci. Notre équipe vous contactera très prochainement.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">Nouvelle demande</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'Lieu',proje_adi:'Site',en_m:'Largeur (m)',boy_m:'Longueur (m)',atletizm_pisti:'Piste d’athlétisme',aydinlatma_seviyesi:'Niveau d’éclairage',projektor_tipi:'Type de projecteur',enerji:'Transformateur / groupe',nakliye:'Transport',notlar:'Remarques',ad_soyad:'Nom et prénom',firma:'Société',telefon:'Téléphone',eposta:'E-mail'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'Je souhaite une recommandation';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='Votre demande a bien été reçue';$('dp').textContent='Merci. Notre équipe vous contactera très prochainement.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='Envoi…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'Votre demande n’a pas pu être envoyée':'Aperçu : demande non envoyée';
+  $('dp').textContent=CANLI?'Votre demande ne nous est pas parvenue. Réessayez dans un instant ou envoyez les informations ci-dessous à info@archvey.com ou par WhatsApp au +90 541 689 56 70.':'Cette page n’est pas reliée à un serveur pour le moment. Une fois le formulaire en ligne, les demandes sont transmises automatiquement. Vos saisies figurent ci-dessous.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='Envoyer la demande de devis';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

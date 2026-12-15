@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ჩასხმული რეზინის საფარის ფასის მოთხოვნა</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: dökme tartan koşu pisti — kırmızı EPDM yüzey, beyaz kulvar çizgileri
+   PICTURE: formun kendisi; başlık bandında kavisli kulvar çizgileri
+   COLOUR and TYPE: tartan kırmızısı, beyaz kulvar, sarı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3f2,#161110);--card:light-dark(#fff,#211917);--ink:light-dark(#1f1715,#f3ebe8);
+--mute:light-dark(#6c605c,#b5a7a2);--line:light-dark(#e6dcd9,#3b2f2c);
+--court:light-dark(#b0342a,#c4473b);--court2:light-dark(#922a22,#a63a30);--out:light-dark(#a8322a,#7d2620);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ka/quote/tartan.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/tartan.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/tartan.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/tartan.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/tartan.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/tartan.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Georgian",Barlow,system-ui,sans-serif!important}</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/tartan.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/tartan.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/tartan.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/tartan.html" hreflang="ar" lang="ar" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/tartan.html" hreflang="ka" lang="ka" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ka/index.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">← ყველა ფორმა</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".4">
+   <path d="M-20 340 H520 A170 170 0 0 0 520 0"/>
+   <path d="M-20 380 H520 A210 210 0 0 0 520 -40"/>
+   <path d="M-20 420 H520 A250 250 0 0 0 520 -80"/>
+   <path d="M-20 460 H520 A290 290 0 0 0 520 -120"/>
+   <path d="M-20 500 H520 A330 330 0 0 0 520 -160"/>
+  </g>
+  <line x1="380" y1="320" x2="380" y2="520" stroke="#f2c230" stroke-width="5" opacity=".75"/>
+ </svg>
+ <div class="in">
+  <h1>ფასის მოთხოვნა ჩასხმული რეზინის (ტარტანის) საფარისთვის</h1>
+  <p>გაგვიზიარეთ მდებარეობა, ზომა და ფერი; ფასის შეთავაზებას მალე გამოგიგზავნით.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="tartan-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="tartan-teklif-talebi"><input type="hidden" name="dil" value="ka">
+ <p class="hp"><label>დატოვეთ ცარიელი <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>საკონტაქტო ინფორმაცია</legend>
+  <p class="hint">გვითხარით, ვის და სად გავუგზავნოთ შეთავაზება.</p>
+  <div class="grid">
+   <div><label for="ad">სახელი და გვარი <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">სახელი და გვარი სავალდებულოა.</div></div>
+   <div><label for="firma">კომპანია / ორგანიზაცია</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">ტელეფონი <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">ტელეფონის ნომერი სავალდებულოა.</div></div>
+   <div><label for="mail">ელ-ფოსტა <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">შეიყვანეთ სწორი ელ-ფოსტა.</div></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>ფართობის ინფორმაცია</legend>
+  <p class="hint">სამუშაოს ადგილი, ტიპი და ფართობი.</p>
+  <div class="grid">
+   <div><label for="yer">პროექტის მდებარეობა (ქალაქი / რაიონი) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">პროექტის მდებარეობა სავალდებულოა.</div></div>
+   <div><label for="tur">გამოყენების ადგილი</label>
+    <select id="tur" name="uygulama_alani">
+     <option value="Atletizm pisti">ატლეტიკის ბილიკი</option><option value="Yürüyüş / koşu yolu">სასეირნო / სარბენი ბილიკი</option><option value="Çocuk oyun alanı">საბავშვო მოედანი</option><option value="Spor sahası çevresi">სპორტული მოედნის პერიმეტრი</option><option value="Fitness / açık spor alanı">ფიტნესი / ღია სპორტული ზონა</option><option value="Diğer">სხვა</option>
+    </select></div>
+   <div class="full"><label for="alan">დასაფარი ფართობი <span class="req">*</span></label>
+    <div class="unit"><input type="number" id="alan" name="alan_m2" min="1" step="1" inputmode="numeric" placeholder="მაგ. 700" required><span>m²</span></div>
+    <div class="dims">გამოთვალეთ ზომებით:
+     <input type="number" id="en" min="0" step="0.1" aria-label="სიგანე (მ)" placeholder="სიგანე (მ)"> ×
+     <input type="number" id="boy" min="0" step="0.1" aria-label="სიგრძე (მ)" placeholder="სიგრძე (მ)">
+    </div>
+    <div class="err">შეიყვანეთ ფართობი მ²-ში.</div></div>
+   <div class="full"><label for="zemin">არსებული საფუძველი</label>
+    <select id="zemin" name="mevcut_zemin">
+     <option value="Asfalt">ასფალტი</option><option value="Beton">ბეტონი</option><option value="Eski tartan kaplama (yenileme)">ძველი რეზინის საფარი (განახლება)</option><option value="Henüz hazır değil">ჯერ არ არის მზად</option><option value="Bilmiyorum">არ ვიცი</option>
+    </select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>საფარის სისტემა</legend>
+  <p class="hint">ფერადი EPDM ზედა ფენა ელასტიურ SBR ფენაზე. თუ სისქეში დარწმუნებული არ ხართ, დატოვეთ „მირჩიეთ“.</p>
+  <span class="lbl" style="margin-top:0">SBR-ის სისქე</span>
+  <div class="seg">
+   <input type="radio" name="sbr_kalinlik" id="s6" value="6 mm"><label for="s6">6 mm</label>
+   <input type="radio" name="sbr_kalinlik" id="s8" value="8 mm"><label for="s8">8 mm</label>
+   <input type="radio" name="sbr_kalinlik" id="s10" value="10 mm"><label for="s10">10 mm</label>
+   <input type="radio" name="sbr_kalinlik" id="s0" value="Öneri istiyorum" checked><label for="s0">მირჩიეთ</label>
+  </div>
+  <span class="lbl">EPDM-ის სისქე</span>
+  <div class="seg">
+   <input type="radio" name="epdm_kalinlik" id="e3" value="3 mm"><label for="e3">3 mm</label>
+   <input type="radio" name="epdm_kalinlik" id="e5" value="5 mm"><label for="e5">5 mm</label>
+   <input type="radio" name="epdm_kalinlik" id="e0" value="Öneri istiyorum" checked><label for="e0">მირჩიეთ</label>
+  </div>
+  <span class="lbl">ფერი</span>
+  <div class="seg">
+   <input type="radio" name="renk" id="r1" value="Kırmızı" checked><label for="r1">წითელი</label>
+   <input type="radio" name="renk" id="r2" value="Yeşil"><label for="r2">მწვანე</label>
+   <input type="radio" name="renk" id="r3" value="Mavi"><label for="r3">ლურჯი</label>
+   <input type="radio" name="renk" id="r4" value="Diğer / çok renkli"><label for="r4">სხვა / მრავალფერადი</label>
+  </div>
+  <p class="note">წითელი, მწვანე და ლურჯი ყოველთვის მარაგშია. სხვა ფერებს (განსაკუთრებით ღია ლურჯს და კრემისფერს) შეიძლება სხვა შემკვრელი დასჭირდეს, ამიტომ ფასი შეიძლება განსხვავდებოდეს.</p>
+  <span class="lbl">მონტაჟი ჩავრთოთ?</span>
+  <div class="seg">
+   <input type="radio" name="montaj" id="m1" value="Evet, malzeme + montaj" checked><label for="m1">დიახ, მასალა + მონტაჟი</label>
+   <input type="radio" name="montaj" id="m0" value="Sadece malzeme"><label for="m0">მხოლოდ მასალა</label>
+  </div>
+  <p class="hint" style="margin:10px 0 0">ჩასხმა ხდება მანქანით; ვიწრო ან დახრილ ადგილებში შეიძლება ხელით ჩასხმა დასჭირდეს — ამას დათვალიერებისას განვსაზღვრავთ.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>დამატებითი ინფორმაცია</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">შენიშვნები</label><textarea id="notlar" name="notlar" placeholder="ფერის დეტალები, ზოლები / ხაზები, სასურველი თარიღი…"></textarea></div>
+   <div class="full"><label for="dosya">გეგმა ან ფოტო</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div id="kv"><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>ვეთანხმები ჩემი პერსონალური მონაცემების დამუშავებას თურქეთის პერსონალურ მონაცემთა დაცვის კანონის (KVKK) შესაბამისად, შეთავაზების მოსამზადებლად და ჩემთან დასაკავშირებლად.</label><div class="err">გასაგრძელებლად საჭიროა თანხმობა.</div></div>
+  <button type="submit" id="go">მოთხოვნის გაგზავნა</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">თქვენი მოთხოვნა მიღებულია</h2>
+ <p id="dp">გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">ახალი მოთხოვნა</button>
+</div>
+</main>
+
+<script>
+{
+const f=document.getElementById('f'),alan=document.getElementById('alan'),en=document.getElementById('en'),boy=document.getElementById('boy');
+const calc=()=>{const a=parseFloat(en.value)*parseFloat(boy.value);if(a>0)alan.value=Math.round(a)};
+en.addEventListener('input',calc);boy.addEventListener('input',calc);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const box=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  box.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={ad_soyad:'სახელი და გვარი',firma:'კომპანია',telefon:'ტელეფონი',eposta:'ელ-ფოსტა',konum:'მდებარეობა',uygulama_alani:'გამოყენების ადგილი',alan_m2:'ფართობი (მ²)',mevcut_zemin:'არსებული საფუძველი',sbr_kalinlik:'SBR-ის სისქე',epdm_kalinlik:'EPDM-ის სისქე',renk:'ფერი',montaj:'მონტაჟი',notlar:'შენიშვნები'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'მირჩიეთ';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{document.getElementById('dh').textContent='თქვენი მოთხოვნა მიღებულია';document.getElementById('dp').textContent='გმადლობთ. ჩვენი გუნდი მალე დაგიკავშირდებათ.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=document.getElementById('go');go.disabled=true;go.textContent='იგზავნება…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ document.getElementById('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);document.getElementById('dh').textContent=CANLI?'მოთხოვნა ვერ გაიგზავნა':'გადახედვა: მოთხოვნა არ გაიგზავნა';
+  document.getElementById('dp').textContent=CANLI?'მოთხოვნა ჩვენამდე ვერ მოვიდა. სცადეთ ცოტა ხანში ან გამოგვიგზავნეთ ქვემოთ მოცემული მონაცემები info@archvey.com-ზე ან WhatsApp-ით +90 541 689 56 70.':'ეს გვერდი ახლა სერვერთან არ არის დაკავშირებული. ფორმის გამოქვეყნების შემდეგ მოთხოვნები ავტომატურად გაიგზავნება. შეყვანილი მონაცემები ქვემოთაა.'}
+ f.style.display='none';document.getElementById('done').style.display='block';
+ go.disabled=false;go.textContent='მოთხოვნის გაგზავნა';window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('again').addEventListener('click',()=>{f.reset();document.getElementById('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

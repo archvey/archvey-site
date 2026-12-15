@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب عرض سعر Archvey Steel Stand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: mobil çelik tribün — basamaklı sıralar, yandan kesit
+   PICTURE: formun kendisi; başlıkta basamaklı tribün kesiti, gövdede canlı kapasite hesabı
+   COLOUR and TYPE: çelik antrasit, koltuk kırmızısı vurgu, sarı ince çizgi; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#111417);--card:light-dark(#fff,#1a1f24);--ink:light-dark(#1a1f24,#eceff2);
+--mute:light-dark(#5f6872,#a7b0b9);--line:light-dark(#dde1e5,#313940);
+--court:light-dark(#c0322b,#d9473f);--court2:light-dark(#9f2822,#bf3a33);--out:light-dark(#26313a,#182027);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.ser-h{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:20px 0 8px}.ser-h small{font:400 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.sys.two label small{margin-top:4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lists div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14px}
+.lists h4{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.lists ul{margin:0;padding-left:18px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr);gap:14px;align-items:end;margin-top:6px}
+.cap{background:var(--out);color:#fff;border-radius:12px;padding:12px 16px}
+.cap b{display:block;font:700 44px/1 "Barlow Condensed",sans-serif}.cap span{font-size:14px;opacity:.85}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sugg button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;background:var(--bg);min-height:28px}
+.sugg button:hover{border-color:var(--court)}
+.warn{color:#c2410c;font-size:14px;margin-top:8px}
+@media(max-width:600px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cap{grid-column:1/-1}}
+@media(max-width:600px){.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ar/quote/mobil-tribun.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/mobil-tribun.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/mobil-tribun.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/mobil-tribun.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/mobil-tribun.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/mobil-tribun.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Arabic",Barlow,system-ui,sans-serif!important}</style>
+<style>
+[dir=rtl] .unit input{padding-right:12px;padding-left:46px}
+[dir=rtl] .unit span{right:auto;left:12px}
+[dir=rtl] .note{border-left:0;border-right:4px solid var(--acc)}
+[dir=rtl] #sum td:first-child{padding-right:0;padding-left:12px}
+[dir=rtl] .sub{margin:10px 4px 0 0;padding-left:0;padding-right:14px;border-left:0;border-right:3px solid var(--line)}
+[dir=rtl] .ser-h small{margin-left:0;margin-right:6px}
+[dir=rtl] .lists ul{padding-left:0;padding-right:18px}
+[dir=rtl] .areas b{right:auto;left:8px}
+[dir=rtl] .hp{left:auto;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[dir=rtl] .sys.lux label b span{margin-left:0;margin-right:2px}
+[dir=rtl] .dims input,[dir=rtl] input[type=tel],[dir=rtl] input[type=email]{direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/ar/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/mobil-tribun.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/mobil-tribun.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/mobil-tribun.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/mobil-tribun.html" hreflang="ar" lang="ar" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/mobil-tribun.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ar/quote.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">→ جميع نماذج العروض</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="#fff" opacity=".06"><rect x="80" y="250" width="740" height="30"/><rect x="150" y="220" width="670" height="30"/><rect x="220" y="190" width="600" height="30"/><rect x="290" y="160" width="530" height="30"/><rect x="360" y="130" width="460" height="30"/><rect x="430" y="100" width="390" height="30"/><rect x="500" y="70" width="320" height="30"/><rect x="570" y="40" width="250" height="30"/></g>
+  <g fill="#c0322b" opacity=".18"><rect x="90" y="238" width="16" height="12" rx="3"/><rect x="116" y="238" width="16" height="12" rx="3"/><rect x="142" y="238" width="16" height="12" rx="3"/><rect x="168" y="238" width="16" height="12" rx="3"/><rect x="194" y="238" width="16" height="12" rx="3"/><rect x="220" y="238" width="16" height="12" rx="3"/><rect x="246" y="238" width="16" height="12" rx="3"/><rect x="272" y="238" width="16" height="12" rx="3"/><rect x="298" y="238" width="16" height="12" rx="3"/><rect x="324" y="238" width="16" height="12" rx="3"/><rect x="350" y="238" width="16" height="12" rx="3"/><rect x="376" y="238" width="16" height="12" rx="3"/><rect x="402" y="238" width="16" height="12" rx="3"/><rect x="428" y="238" width="16" height="12" rx="3"/><rect x="454" y="238" width="16" height="12" rx="3"/><rect x="480" y="238" width="16" height="12" rx="3"/><rect x="506" y="238" width="16" height="12" rx="3"/><rect x="532" y="238" width="16" height="12" rx="3"/><rect x="558" y="238" width="16" height="12" rx="3"/><rect x="584" y="238" width="16" height="12" rx="3"/><rect x="610" y="238" width="16" height="12" rx="3"/><rect x="636" y="238" width="16" height="12" rx="3"/><rect x="662" y="238" width="16" height="12" rx="3"/><rect x="688" y="238" width="16" height="12" rx="3"/><rect x="714" y="238" width="16" height="12" rx="3"/><rect x="740" y="238" width="16" height="12" rx="3"/><rect x="766" y="238" width="16" height="12" rx="3"/><rect x="792" y="238" width="16" height="12" rx="3"/><rect x="818" y="238" width="16" height="12" rx="3"/><rect x="844" y="238" width="16" height="12" rx="3"/><rect x="870" y="238" width="16" height="12" rx="3"/><rect x="160" y="208" width="16" height="12" rx="3"/><rect x="186" y="208" width="16" height="12" rx="3"/><rect x="212" y="208" width="16" height="12" rx="3"/><rect x="238" y="208" width="16" height="12" rx="3"/><rect x="264" y="208" width="16" height="12" rx="3"/><rect x="290" y="208" width="16" height="12" rx="3"/><rect x="316" y="208" width="16" height="12" rx="3"/><rect x="342" y="208" width="16" height="12" rx="3"/><rect x="368" y="208" width="16" height="12" rx="3"/><rect x="394" y="208" width="16" height="12" rx="3"/><rect x="420" y="208" width="16" height="12" rx="3"/><rect x="446" y="208" width="16" height="12" rx="3"/><rect x="472" y="208" width="16" height="12" rx="3"/><rect x="498" y="208" width="16" height="12" rx="3"/><rect x="524" y="208" width="16" height="12" rx="3"/><rect x="550" y="208" width="16" height="12" rx="3"/><rect x="576" y="208" width="16" height="12" rx="3"/><rect x="602" y="208" width="16" height="12" rx="3"/><rect x="628" y="208" width="16" height="12" rx="3"/><rect x="654" y="208" width="16" height="12" rx="3"/><rect x="680" y="208" width="16" height="12" rx="3"/><rect x="706" y="208" width="16" height="12" rx="3"/><rect x="732" y="208" width="16" height="12" rx="3"/><rect x="758" y="208" width="16" height="12" rx="3"/><rect x="784" y="208" width="16" height="12" rx="3"/><rect x="810" y="208" width="16" height="12" rx="3"/><rect x="836" y="208" width="16" height="12" rx="3"/><rect x="862" y="208" width="16" height="12" rx="3"/><rect x="230" y="178" width="16" height="12" rx="3"/><rect x="256" y="178" width="16" height="12" rx="3"/><rect x="282" y="178" width="16" height="12" rx="3"/><rect x="308" y="178" width="16" height="12" rx="3"/><rect x="334" y="178" width="16" height="12" rx="3"/><rect x="360" y="178" width="16" height="12" rx="3"/><rect x="386" y="178" width="16" height="12" rx="3"/><rect x="412" y="178" width="16" height="12" rx="3"/><rect x="438" y="178" width="16" height="12" rx="3"/><rect x="464" y="178" width="16" height="12" rx="3"/><rect x="490" y="178" width="16" height="12" rx="3"/><rect x="516" y="178" width="16" height="12" rx="3"/><rect x="542" y="178" width="16" height="12" rx="3"/><rect x="568" y="178" width="16" height="12" rx="3"/><rect x="594" y="178" width="16" height="12" rx="3"/><rect x="620" y="178" width="16" height="12" rx="3"/><rect x="646" y="178" width="16" height="12" rx="3"/><rect x="672" y="178" width="16" height="12" rx="3"/><rect x="698" y="178" width="16" height="12" rx="3"/><rect x="724" y="178" width="16" height="12" rx="3"/><rect x="750" y="178" width="16" height="12" rx="3"/><rect x="776" y="178" width="16" height="12" rx="3"/><rect x="802" y="178" width="16" height="12" rx="3"/><rect x="828" y="178" width="16" height="12" rx="3"/><rect x="854" y="178" width="16" height="12" rx="3"/><rect x="300" y="148" width="16" height="12" rx="3"/><rect x="326" y="148" width="16" height="12" rx="3"/><rect x="352" y="148" width="16" height="12" rx="3"/><rect x="378" y="148" width="16" height="12" rx="3"/><rect x="404" y="148" width="16" height="12" rx="3"/><rect x="430" y="148" width="16" height="12" rx="3"/><rect x="456" y="148" width="16" height="12" rx="3"/><rect x="482" y="148" width="16" height="12" rx="3"/><rect x="508" y="148" width="16" height="12" rx="3"/><rect x="534" y="148" width="16" height="12" rx="3"/><rect x="560" y="148" width="16" height="12" rx="3"/><rect x="586" y="148" width="16" height="12" rx="3"/><rect x="612" y="148" width="16" height="12" rx="3"/><rect x="638" y="148" width="16" height="12" rx="3"/><rect x="664" y="148" width="16" height="12" rx="3"/><rect x="690" y="148" width="16" height="12" rx="3"/><rect x="716" y="148" width="16" height="12" rx="3"/><rect x="742" y="148" width="16" height="12" rx="3"/><rect x="768" y="148" width="16" height="12" rx="3"/><rect x="794" y="148" width="16" height="12" rx="3"/><rect x="820" y="148" width="16" height="12" rx="3"/><rect x="846" y="148" width="16" height="12" rx="3"/><rect x="872" y="148" width="16" height="12" rx="3"/><rect x="370" y="118" width="16" height="12" rx="3"/><rect x="396" y="118" width="16" height="12" rx="3"/><rect x="422" y="118" width="16" height="12" rx="3"/><rect x="448" y="118" width="16" height="12" rx="3"/><rect x="474" y="118" width="16" height="12" rx="3"/><rect x="500" y="118" width="16" height="12" rx="3"/><rect x="526" y="118" width="16" height="12" rx="3"/><rect x="552" y="118" width="16" height="12" rx="3"/><rect x="578" y="118" width="16" height="12" rx="3"/><rect x="604" y="118" width="16" height="12" rx="3"/><rect x="630" y="118" width="16" height="12" rx="3"/><rect x="656" y="118" width="16" height="12" rx="3"/><rect x="682" y="118" width="16" height="12" rx="3"/><rect x="708" y="118" width="16" height="12" rx="3"/><rect x="734" y="118" width="16" height="12" rx="3"/><rect x="760" y="118" width="16" height="12" rx="3"/><rect x="786" y="118" width="16" height="12" rx="3"/><rect x="812" y="118" width="16" height="12" rx="3"/><rect x="838" y="118" width="16" height="12" rx="3"/><rect x="864" y="118" width="16" height="12" rx="3"/><rect x="440" y="88" width="16" height="12" rx="3"/><rect x="466" y="88" width="16" height="12" rx="3"/><rect x="492" y="88" width="16" height="12" rx="3"/><rect x="518" y="88" width="16" height="12" rx="3"/><rect x="544" y="88" width="16" height="12" rx="3"/><rect x="570" y="88" width="16" height="12" rx="3"/><rect x="596" y="88" width="16" height="12" rx="3"/><rect x="622" y="88" width="16" height="12" rx="3"/><rect x="648" y="88" width="16" height="12" rx="3"/><rect x="674" y="88" width="16" height="12" rx="3"/><rect x="700" y="88" width="16" height="12" rx="3"/><rect x="726" y="88" width="16" height="12" rx="3"/><rect x="752" y="88" width="16" height="12" rx="3"/><rect x="778" y="88" width="16" height="12" rx="3"/><rect x="804" y="88" width="16" height="12" rx="3"/><rect x="830" y="88" width="16" height="12" rx="3"/><rect x="856" y="88" width="16" height="12" rx="3"/><rect x="510" y="58" width="16" height="12" rx="3"/><rect x="536" y="58" width="16" height="12" rx="3"/><rect x="562" y="58" width="16" height="12" rx="3"/><rect x="588" y="58" width="16" height="12" rx="3"/><rect x="614" y="58" width="16" height="12" rx="3"/><rect x="640" y="58" width="16" height="12" rx="3"/><rect x="666" y="58" width="16" height="12" rx="3"/><rect x="692" y="58" width="16" height="12" rx="3"/><rect x="718" y="58" width="16" height="12" rx="3"/><rect x="744" y="58" width="16" height="12" rx="3"/><rect x="770" y="58" width="16" height="12" rx="3"/><rect x="796" y="58" width="16" height="12" rx="3"/><rect x="822" y="58" width="16" height="12" rx="3"/><rect x="848" y="58" width="16" height="12" rx="3"/><rect x="874" y="58" width="16" height="12" rx="3"/><rect x="580" y="28" width="16" height="12" rx="3"/><rect x="606" y="28" width="16" height="12" rx="3"/><rect x="632" y="28" width="16" height="12" rx="3"/><rect x="658" y="28" width="16" height="12" rx="3"/><rect x="684" y="28" width="16" height="12" rx="3"/><rect x="710" y="28" width="16" height="12" rx="3"/><rect x="736" y="28" width="16" height="12" rx="3"/><rect x="762" y="28" width="16" height="12" rx="3"/><rect x="788" y="28" width="16" height="12" rx="3"/><rect x="814" y="28" width="16" height="12" rx="3"/><rect x="840" y="28" width="16" height="12" rx="3"/><rect x="866" y="28" width="16" height="12" rx="3"/></g>
+  <rect x="0" y="280" width="900" height="20" fill="#3d8a4a" opacity=".8"/><rect x="0" y="278" width="900" height="3" fill="#f2c230" opacity=".8"/>
+ </svg>
+ <div class="in">
+  <h1>طلب عرض سعر لمدرج متنقل Archvey Steel Stand</h1>
+  <p>اكتب السعة المطلوبة لترى طول المدرج وعدد الصفوف المناسبين، ثم اختر الطراز واطلب عرض سعر.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="mobil-tribun-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="mobil-tribun-teklif-talebi"><input type="hidden" name="dil" value="ar">
+ <p class="hp"><label>اتركه فارغًا <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>معلومات المشروع</legend>
+  <div class="grid">
+   <div><label for="yer">موقع المشروع (المدينة / الدولة) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">موقع المشروع مطلوب.</div></div>
+   <div><label for="proje">اسم المنشأة / النادي</label><input type="text" id="proje" name="tesis_adi"></div>
+   <div><label for="adet">عدد المدرجات <span class="req">*</span></label><div class="unit"><input type="number" id="adet" name="tribun_sayisi" min="1" step="1" value="1" inputmode="numeric" required><span>قطعة</span></div><div class="err">أدخل عدد المدرجات.</div></div>
+   <div><label for="ortam">مكان التركيب</label>
+    <select id="ortam" name="kurulum_yeri"><option value="Açık alan">مكان مفتوح</option><option value="Kapalı salon içi">داخل صالة مغلقة</option><option value="Bilmiyorum">لا أعرف</option></select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>طراز المدرج وسعته</legend>
+  <p class="hint">يمكن تركيب المدرجات الفولاذية المعيارية من 6 م إلى 120 م بخطوات 3 م، وبين 3 و8 صفوف.</p>
+  <div class="sys two">
+   <input type="radio" name="model" id="m1" value="Archvey Steel Stand Flex"><label for="m1">Archvey Steel Stand Flex<small>مدرج متنقل معياري · بدون سقف</small></label>
+   <input type="radio" name="model" id="m2" value="Archvey Steel Stand Flex Roof"><label for="m2">Archvey Steel Stand Flex Roof<small>مدرج متنقل معياري · مسقوف</small></label>
+   <input type="radio" name="model" id="m3" value="Archvey Steel Stand Flex Pro"><label for="m3">Archvey Steel Stand Flex Pro<small>نسخة Pro · بدون سقف</small></label>
+   <input type="radio" name="model" id="m4" value="Archvey Steel Stand Flex Pro Roof"><label for="m4">Archvey Steel Stand Flex Pro Roof<small>نسخة Pro · مسقوف · 50 شخصًا على الأقل</small></label>
+   <input type="radio" name="model" id="m0" value="Öneri istiyorum" checked><label for="m0">أريد توصية<small>نقترح حسب الاستخدام</small></label>
+  </div>
+  <span class="lbl">السعة المطلوبة</span>
+  <div class="grid"><div><div class="unit"><input type="number" id="hedef" min="1" step="1" inputmode="numeric" placeholder="مثال: 500"><span>شخص</span></div></div></div>
+  <div class="sugg" id="sugg"></div>
+  <span class="lbl">مقاس المدرج</span>
+  <div class="calc">
+   <div><label for="boy">الطول (م)</label><div class="unit"><select id="boy" name="boy_m"><option value="6">6</option><option value="9">9</option><option value="12">12</option><option value="15">15</option><option value="18">18</option><option value="21">21</option><option value="24" selected>24</option><option value="27">27</option><option value="30">30</option><option value="33">33</option><option value="36">36</option><option value="39">39</option><option value="42">42</option><option value="45">45</option><option value="48">48</option><option value="51">51</option><option value="54">54</option><option value="57">57</option><option value="60">60</option><option value="63">63</option><option value="66">66</option><option value="69">69</option><option value="72">72</option><option value="75">75</option><option value="78">78</option><option value="81">81</option><option value="84">84</option><option value="87">87</option><option value="90">90</option><option value="93">93</option><option value="96">96</option><option value="99">99</option><option value="102">102</option><option value="105">105</option><option value="108">108</option><option value="111">111</option><option value="114">114</option><option value="117">117</option><option value="120">120</option></select></div></div>
+   <div><label for="sira">عدد الصفوف</label><select id="sira" name="sira_sayisi"><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select></div>
+   <div class="cap" aria-live="polite"><b id="capN">250</b><span>مقعدًا</span></div>
+  </div>
+  <div class="warn" id="warn" hidden>لا يُصنع طراز Flex Pro Roof بمقاس 6 م × 3 صفوف؛ اختر 50 مقعدًا على الأقل.</div>
+  <input type="hidden" name="kapasite" id="h_kap">
+  <div class="lists">
+   <div><h4>مشمول في العرض</h4><ul><li>هيكل مدرج فولاذي معياري</li><li>صفوف الجلوس</li><li>السقف في الطرازات المسقوفة</li></ul></div>
+   <div><h4>غير مشمول</h4><ul><li>تجهيز الأرضية / الأساسات</li><li>الشحن</li><li>التركيب</li></ul></div>
+  </div>
+  <span class="lbl">أضف هذه أيضًا إلى العرض</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="ek" value="Montaj" checked>التركيب</label>
+   <label class="ck"><input type="checkbox" name="ek" value="Nakliye">الشحن</label>
+  </div>
+  <p class="note">الأسعار تسليم المصنع (EXW). في خدمة التركيب تُغطّى نفقات سفر الفريق وإقامته ووجباته بشكل منفصل.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات إضافية</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">ملاحظات</label><textarea id="notlar" name="notlar" placeholder="الأرضية التي سيُركَّب عليها، طلب المقاعد / اللون، دائم أم مؤقت، التاريخ المطلوب…"></textarea></div>
+   <div class="full"><label for="dosya">مخطط الموقع أو صورة</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات الاتصال</legend>
+  <div class="grid">
+   <div><label for="ad">الاسم الكامل <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">الاسم الكامل مطلوب.</div></div>
+   <div><label for="firma">الشركة / المؤسسة</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">الهاتف <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">رقم الهاتف مطلوب.</div></div>
+   <div><label for="mail">البريد الإلكتروني <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">أدخل بريدًا إلكترونيًا صالحًا.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>أوافق على معالجة بياناتي الشخصية وفق قانون حماية البيانات الشخصية التركي (KVKK) لإعداد العرض والتواصل معي.</label><div class="err">الموافقة مطلوبة للمتابعة.</div></div>
+  <button type="submit" id="go">إرسال طلب العرض</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">تم استلام طلبك</h2>
+ <p id="dp">شكرًا لك. سيتواصل معك فريقنا قريبًا.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">طلب جديد</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f'),boy=$('boy'),sira=$('sira');
+const cap=(b,s)=>Math.ceil(b*s*25/12-0.5);
+const proRoof=()=>$('m4').checked;
+const ok=(b,s)=>!(proRoof()&&b===6&&s===3);
+const upd=()=>{const b=+boy.value,s=+sira.value,c=cap(b,s);$('capN').textContent=c.toLocaleString('en-US');$('h_kap').value=c;$('warn').hidden=ok(b,s)};
+const sugg=()=>{const t=+$('hedef').value;const el=$('sugg');if(!(t>0)){el.innerHTML='';return}
+ const all=[];for(let b=6;b<=120;b+=3)for(let s=3;s<=8;s++)if(ok(b,s))all.push({b,s,c:cap(b,s)});
+ const fit=all.filter(x=>x.c>=t).sort((a,b)=>a.c-b.c||b.s-a.s).slice(0,4);
+ el.innerHTML=fit.length?fit.map(x=>`<button type="button" data-b="${x.b}" data-s="${x.s}">${x.b} م × ${x.s} صفوف · ${x.c.toLocaleString('en-US')} شخص</button>`).join(''):'<span class="warn">الحد الأقصى 2,000 شخص للمدرج الواحد؛ اكتب أكثر من مدرج.</span>'};
+$('hedef').addEventListener('input',sugg);
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;boy.value=b.dataset.b;sira.value=b.dataset.s;upd()});
+boy.addEventListener('change',upd);sira.addEventListener('change',upd);
+f.addEventListener('change',e=>{if(e.target.name==='model'){upd();sugg()}});upd();
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'الموقع',tesis_adi:'المنشأة',tribun_sayisi:'عدد المدرجات',kurulum_yeri:'مكان التركيب',model:'الطراز',boy_m:'الطول (م)',sira_sayisi:'عدد الصفوف',kapasite:'السعة (أشخاص)',ek:'بنود إضافية',notlar:'ملاحظات',ad_soyad:'الاسم الكامل',firma:'الشركة',telefon:'الهاتف',eposta:'البريد الإلكتروني'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'أريد توصية';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='تم استلام طلبك';$('dp').textContent='شكرًا لك. سيتواصل معك فريقنا قريبًا.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='جارٍ الإرسال…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'تعذّر إرسال طلبك':'معاينة: لم يُرسَل الطلب';
+  $('dp').textContent=CANLI?'لم يصلنا طلبك. يُرجى المحاولة مرة أخرى بعد قليل، أو إرسال البيانات أدناه إلى info@archvey.com أو عبر واتساب ‎+90 541 689 56 70.':'هذه الصفحة غير متصلة بخادم حاليًا. عند نشر النموذج على الموقع تُرسل الطلبات تلقائيًا. البيانات المدخلة أدناه.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='إرسال طلب العرض';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();upd();sugg();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

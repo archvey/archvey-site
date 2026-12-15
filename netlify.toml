@@ -1,0 +1,4 @@
+[build]
+  # Blog sayfalarını content/blog içindeki yazılardan üretir, sonra public klasörünü yayınlar
+  command = "python3 tools/blog.py"
+  publish = "public"

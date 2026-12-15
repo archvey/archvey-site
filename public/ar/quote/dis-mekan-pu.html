@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب عرض سعر – أرضية PU خارجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: dış mekan PU pist ve saha — koyu kırmızı pist, beyaz kulvarlar, gri-antrasit zemin
+   PICTURE: formun kendisi; başlık bandında kavisli kulvar çizgileri
+   COLOUR and TYPE: antrasit, pist kırmızısı vurgu, sarı çizgi; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f3,#121313);--card:light-dark(#fff,#1c1e1f);--ink:light-dark(#1b1d1e,#eef0f0);
+--mute:light-dark(#62686b,#a9b0b3);--line:light-dark(#dfe2e3,#33383a);
+--court:light-dark(#a9372c,#c4473b);--court2:light-dark(#8c2c23,#a63a30);--out:light-dark(#2f3537,#1f2425);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ar/quote/dis-mekan-pu.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/dis-mekan-pu.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/dis-mekan-pu.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/dis-mekan-pu.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/dis-mekan-pu.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/dis-mekan-pu.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Arabic",Barlow,system-ui,sans-serif!important}</style>
+<style>
+[dir=rtl] .unit input{padding-right:12px;padding-left:46px}
+[dir=rtl] .unit span{right:auto;left:12px}
+[dir=rtl] .note{border-left:0;border-right:4px solid var(--acc)}
+[dir=rtl] #sum td:first-child{padding-right:0;padding-left:12px}
+[dir=rtl] .sub{margin:10px 4px 0 0;padding-left:0;padding-right:14px;border-left:0;border-right:3px solid var(--line)}
+[dir=rtl] .ser-h small{margin-left:0;margin-right:6px}
+[dir=rtl] .lists ul{padding-left:0;padding-right:18px}
+[dir=rtl] .areas b{right:auto;left:8px}
+[dir=rtl] .hp{left:auto;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[dir=rtl] .sys.lux label b span{margin-left:0;margin-right:2px}
+[dir=rtl] .dims input,[dir=rtl] input[type=tel],[dir=rtl] input[type=email]{direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/ar/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/dis-mekan-pu.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/dis-mekan-pu.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/dis-mekan-pu.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/dis-mekan-pu.html" hreflang="ar" lang="ar" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/dis-mekan-pu.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ar/quote.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">→ جميع نماذج العروض</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path d="M-20 340 H520 A170 170 0 0 0 520 0 L520 -160 A330 330 0 0 1 520 500 H-20Z" fill="#a9372c" opacity=".55"/>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".45">
+   <path d="M-20 340 H520 A170 170 0 0 0 520 0"/>
+   <path d="M-20 380 H520 A210 210 0 0 0 520 -40"/>
+   <path d="M-20 420 H520 A250 250 0 0 0 520 -80"/>
+   <path d="M-20 460 H520 A290 290 0 0 0 520 -120"/>
+   <path d="M-20 500 H520 A330 330 0 0 0 520 -160"/>
+  </g>
+  <line x1="380" y1="320" x2="380" y2="520" stroke="#f2c230" stroke-width="5" opacity=".75"/>
+ </svg>
+ <div class="in">
+  <h1>طلب عرض سعر لأرضية PU خارجية</h1>
+  <p>ملعب متعدد الاستخدامات أو مضمار ألعاب قوى: شاركنا الموقع والمقاس والنظام المطلوب، وسنرسل لك العرض قريبًا.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="dis-mekan-pu-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="dis-mekan-pu-teklif-talebi"><input type="hidden" name="dil" value="ar">
+ <p class="hp"><label>اتركه فارغًا <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>معلومات الاتصال</legend>
+  <p class="hint">أخبرنا لمن وأين نرسل العرض.</p>
+  <div class="grid">
+   <div><label for="ad">الاسم الكامل <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">الاسم الكامل مطلوب.</div></div>
+   <div><label for="firma">الشركة / المؤسسة</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">الهاتف <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">رقم الهاتف مطلوب.</div></div>
+   <div><label for="mail">البريد الإلكتروني <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">أدخل بريدًا إلكترونيًا صالحًا.</div></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات المساحة</legend>
+  <p class="hint">موقع التطبيق ونوعه ومساحته.</p>
+  <div class="grid">
+   <div class="full"><label for="yer">موقع المشروع (المدينة / المنطقة) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">موقع المشروع مطلوب.</div></div>
+   <div class="full"><label for="alan">المساحة المراد تكسيتها <span class="req">*</span></label>
+    <div class="unit"><input type="number" id="alan" name="alan_m2" min="1" step="1" inputmode="numeric" placeholder="مثال: 700" required><span>m²</span></div>
+    <div class="dims">احسب من الأبعاد:
+     <input type="number" id="en" min="0" step="0.1" aria-label="العرض (م)" placeholder="العرض (م)"> ×
+     <input type="number" id="boy" min="0" step="0.1" aria-label="الطول (م)" placeholder="الطول (م)">
+    </div>
+    <div class="err">أدخل المساحة بالمتر المربع.</div></div>
+   <div class="full"><label for="zemin">الأرضية الحالية</label>
+    <select id="zemin" name="mevcut_zemin">
+     <option value="Asfalt">أسفلت</option><option value="Beton">خرسانة</option><option value="Eski kaplama var (yenileme)">توجد تكسية قديمة (تجديد)</option><option value="Henüz hazır değil">غير جاهزة بعد</option><option value="Bilmiyorum">لا أعرف</option>
+    </select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>نظام التكسية</legend>
+  <p class="hint">اختر نوع الاستخدام أولًا، وستظهر خيارات الأنظمة وفقًا له.</p>
+  <div class="sys two">
+   <input type="radio" name="kullanim" id="k1" value="Çok amaçlı saha" checked><label for="k1">ملعب متعدد الاستخدامات<small>كرة السلة، الطائرة، اليد، ساحات المدارس</small></label>
+   <input type="radio" name="kullanim" id="k2" value="Atletizm pisti"><label for="k2">مضمار ألعاب القوى<small>مضمار الجري، الحارات، مناطق القفز</small></label>
+  </div>
+
+  <div id="g1">
+   <span class="lbl">النظام</span>
+   <div class="seg">
+    <input type="radio" name="sistem" id="c6" value="6 mm Full PU"><label for="c6">6 mm Full PU</label>
+    <input type="radio" name="sistem" id="c9" value="9 mm Full PU"><label for="c9">9 mm Full PU</label>
+    <input type="radio" name="sistem" id="c12" value="12 mm MW sistem (10+2)"><label for="c12">نظام MW ‏12 مم (10+2)</label>
+    <input type="radio" name="sistem" id="c0" value="Öneri istiyorum" checked><label for="c0">أريد توصية</label>
+   </div>
+  </div>
+
+  <div id="g2" hidden>
+   <span class="lbl">النظام</span>
+   <div class="seg">
+    <input type="radio" name="sistem" id="a9" value="9 mm Full PU" disabled><label for="a9">9 mm Full PU</label>
+    <input type="radio" name="sistem" id="a13s" value="13 mm Spray (11+2)" disabled><label for="a13s">13 mm Spray (11+2)</label>
+    <input type="radio" name="sistem" id="a13w" value="13 mm Sandwich – IAAF (10+3)" disabled><label for="a13w">13 mm Sandwich – IAAF (10+3)</label>
+    <input type="radio" name="sistem" id="a14" value="14 mm Full PU" disabled><label for="a14">14 mm Full PU</label>
+    <input type="radio" name="sistem" id="a0" value="Öneri istiyorum" disabled><label for="a0">أريد توصية</label>
+   </div>
+   <span class="lbl">خدمات إضافية</span>
+   <div class="checks">
+    <label class="ck"><input type="checkbox" name="ek_hizmet" value="Nizami çizgi" disabled>تخطيط نظامي</label>
+    <label class="ck"><input type="checkbox" name="ek_hizmet" value="IAAF testleri + rapor + belge" disabled>اختبارات IAAF + تقرير + شهادة</label>
+   </div>
+  </div>
+
+  <span class="lbl">هل يشمل التركيب؟</span>
+  <div class="seg">
+   <input type="radio" name="montaj" id="m1" value="Evet, malzeme + montaj" checked><label for="m1">نعم، المواد + التركيب</label>
+   <input type="radio" name="montaj" id="m0" value="Sadece malzeme"><label for="m0">المواد فقط</label>
+  </div>
+  <p class="note">إذا لم تكن متأكدًا من السماكة فاترك «أريد توصية»، وسنقترح حسب كثافة الاستخدام وشروط المنافسات. المضامير الرسمية تتطلب نظامًا معتمدًا من IAAF.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات إضافية</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">ملاحظات</label><textarea id="notlar" name="notlar" placeholder="اللون المفضل، عدد الحارات، التاريخ المطلوب…"></textarea></div>
+   <div class="full"><label for="dosya">مخطط أو صورة</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div id="kv"><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>أوافق على معالجة بياناتي الشخصية وفق قانون حماية البيانات الشخصية التركي (KVKK) لإعداد العرض والتواصل معي.</label><div class="err">الموافقة مطلوبة للمتابعة.</div></div>
+  <button type="submit" id="go">إرسال طلب العرض</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">تم استلام طلبك</h2>
+ <p id="dp">شكرًا لك. سيتواصل معك فريقنا قريبًا.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">طلب جديد</button>
+</div>
+</main>
+
+<script>
+{
+const f=document.getElementById('f'),alan=document.getElementById('alan'),en=document.getElementById('en'),boy=document.getElementById('boy');
+const calc=()=>{const a=parseFloat(en.value)*parseFloat(boy.value);if(a>0)alan.value=Math.round(a)};
+en.addEventListener('input',calc);boy.addEventListener('input',calc);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const box=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  box.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={ad_soyad:'الاسم الكامل',firma:'الشركة',telefon:'الهاتف',eposta:'البريد الإلكتروني',konum:'الموقع',alan_m2:'المساحة (م²)',mevcut_zemin:'الأرضية الحالية',kullanim:'الاستخدام',sistem:'النظام',ek_hizmet:'خدمات إضافية',montaj:'التركيب',notlar:'ملاحظات'};
+const g1=document.getElementById('g1'),g2=document.getElementById('g2');
+const setUse=()=>{const atl=document.getElementById('k2').checked;
+ g1.hidden=atl;g2.hidden=!atl;
+ for(const i of g1.querySelectorAll('input'))i.disabled=atl;
+ for(const i of g2.querySelectorAll('input'))i.disabled=!atl;
+ const grp=atl?g2:g1;if(!grp.querySelector('input[name=sistem]:checked'))grp.querySelector('input[value="Öneri istiyorum"]').checked=true};
+for(const r of f.querySelectorAll('input[name=kullanim]'))r.addEventListener('change',setUse);
+setUse();
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'أريد توصية';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{document.getElementById('dh').textContent='تم استلام طلبك';document.getElementById('dp').textContent='شكرًا لك. سيتواصل معك فريقنا قريبًا.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=document.getElementById('go');go.disabled=true;go.textContent='جارٍ الإرسال…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ document.getElementById('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);document.getElementById('dh').textContent=CANLI?'تعذّر إرسال طلبك':'معاينة: لم يُرسَل الطلب';
+  document.getElementById('dp').textContent=CANLI?'لم يصلنا طلبك. يُرجى المحاولة مرة أخرى بعد قليل، أو إرسال البيانات أدناه إلى info@archvey.com أو عبر واتساب ‎+90 541 689 56 70.':'هذه الصفحة غير متصلة بخادم حاليًا. عند نشر النموذج على الموقع تُرسل الطلبات تلقائيًا. البيانات المدخلة أدناه.'}
+ f.style.display='none';document.getElementById('done').style.display='block';
+ go.disabled=false;go.textContent='إرسال طلب العرض';window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('again').addEventListener('click',()=>{f.reset();setUse();document.getElementById('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

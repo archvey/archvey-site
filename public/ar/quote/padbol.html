@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلب عرض سعر Archvey Padbol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sakin, profesyonel bir teklif formu; müşteriyi yormadan temel bilgiyi toplar
+   IDEA: padbol kortu — küçük cam kafes, modüler PVC zemin, orta file
+   PICTURE: formun kendisi; başlıkta üstten görünen 6 × 10 m kort
+   COLOUR and TYPE: mor-lacivert, cam açık mavisi, top sarısı vurgu; Barlow Condensed + Barlow
+   LAYOUT: tek sakin sütun, numarasız bölümler, altta onay ve gönder */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f5f9,#0f141b);--card:light-dark(#fff,#18202b);--ink:light-dark(#141c27,#e9eff7);
+--mute:light-dark(#5b6676,#a6b1c1);--line:light-dark(#dae1ea,#2c3747);
+--court:light-dark(#4b3fa8,#6d60d0);--court2:light-dark(#3c3289,#5a4fb8);--out:light-dark(#3a2f86,#231c55);
+--acc:#f2c230;--focus:light-dark(#1f5d96,#f2c230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--out);color:#fff;position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(72px,9vw,110px)}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .in{position:relative;max-width:760px;margin:0 auto}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:58ch;font-size:17px;opacity:.95}
+main{max-width:760px;margin:-64px auto 0;padding:0 max(3vw,12px) 64px;position:relative}
+form,#done{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+fieldset{border:0;margin:0;padding:clamp(20px,3.5vw,34px);border-bottom:1px solid var(--line)}
+legend{font:700 24px/1.1 "Barlow Condensed",sans-serif;padding:0;margin-bottom:4px;float:left;width:100%}
+legend+*{clear:both}
+.hint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.lbl{display:block;font-weight:600;font-size:15px;margin:18px 0 6px}
+.req{color:var(--court)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+ width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+input[type=file]{font:15px Barlow,sans-serif;color:var(--mute);max-width:100%}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:15px}
+.dims{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:14px;color:var(--mute)}
+.dims input{width:92px!important;min-height:40px!important;padding:8px!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--bg)}
+.seg input:checked+label{background:var(--court);border-color:var(--court);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sys input{position:absolute;opacity:0;width:1px;height:1px}
+.sys label{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg);font-weight:600;height:100%}
+.sys label small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:2px;line-height:1.35}
+.sys input:checked+label{border-color:var(--court);box-shadow:inset 0 0 0 2px var(--court)}
+.sys input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.sys.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.ck{display:flex;gap:10px;align-items:center;font-weight:500;margin:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.ck input{width:20px;height:20px;accent-color:var(--court);flex:none}
+[hidden]{display:none!important}
+.note{background:light-dark(#fff6dc,#2c2412);border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px;margin-top:16px}
+.foot{padding:clamp(20px,3.5vw,34px)}
+.kvkk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--mute)}
+.kvkk input{width:20px;height:20px;margin-top:2px;accent-color:var(--court);flex:none}
+button{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.02em;background:var(--court);color:#fff;border:0;border-radius:10px;padding:14px 28px;min-height:52px;cursor:pointer;margin-top:18px;width:100%}
+button:hover{background:var(--court2)}button:disabled{opacity:.6;cursor:wait}
+.err{color:#c2410c;font-size:14px;margin-top:6px;display:none}
+.bad .err{display:block}.bad input,.bad select{border-color:#c2410c}
+#done{display:none;padding:clamp(24px,4vw,40px)}
+#done h2{font:700 32px/1.1 "Barlow Condensed",sans-serif;margin:0 0 8px}
+#sum{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+#sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+#sum td:first-child{color:var(--mute);width:42%;padding-right:12px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:600px){.grid,.sys{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.ser-h{font:700 20px/1.2 "Barlow Condensed",sans-serif;margin:20px 0 8px}.ser-h small{font:400 14px Barlow,sans-serif;color:var(--mute);margin-left:6px}
+.sys.two label small{margin-top:4px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.lists div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14px}
+.lists h4{margin:0 0 6px;font:700 18px "Barlow Condensed",sans-serif}
+.lists ul{margin:0;padding-left:18px;color:var(--mute)}
+@media(max-width:600px){.lists{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="icon" href="/assets/img/ikon-32.png" sizes="32x32" type="image/png">
+<link rel="canonical" href="https://www.archvey.com/ar/quote/padbol.html">
+<link rel="alternate" hreflang="tr" href="https://www.archvey.com/teklif/padbol.html"><link rel="alternate" hreflang="en" href="https://www.archvey.com/en/quote/padbol.html"><link rel="alternate" hreflang="fr" href="https://www.archvey.com/fr/devis/padbol.html"><link rel="alternate" hreflang="ar" href="https://www.archvey.com/ar/quote/padbol.html"><link rel="alternate" hreflang="ka" href="https://www.archvey.com/ka/quote/padbol.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap">
+<style>body,h1,h2,h3,h4,legend,button,input,select,textarea,.sys label,.seg label{font-family:"Noto Sans Arabic",Barlow,system-ui,sans-serif!important}</style>
+<style>
+[dir=rtl] .unit input{padding-right:12px;padding-left:46px}
+[dir=rtl] .unit span{right:auto;left:12px}
+[dir=rtl] .note{border-left:0;border-right:4px solid var(--acc)}
+[dir=rtl] #sum td:first-child{padding-right:0;padding-left:12px}
+[dir=rtl] .sub{margin:10px 4px 0 0;padding-left:0;padding-right:14px;border-left:0;border-right:3px solid var(--line)}
+[dir=rtl] .ser-h small{margin-left:0;margin-right:6px}
+[dir=rtl] .lists ul{padding-left:0;padding-right:18px}
+[dir=rtl] .areas b{right:auto;left:8px}
+[dir=rtl] .hp{left:auto;right:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[dir=rtl] .sys.lux label b span{margin-left:0;margin-right:2px}
+[dir=rtl] .dims input,[dir=rtl] input[type=tel],[dir=rtl] input[type=email]{direction:ltr;text-align:right}
+</style>
+</head>
+<body>
+<nav aria-label="Site" dir="ltr" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:10px max(4vw,16px);background:#16171a;font:600 15px Barlow,system-ui,sans-serif"><a href="/ar/" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px"><img src="/assets/img/logo-yatay-acik.png" alt="ARCHVEY" width="120" height="32" style="display:block;height:32px;width:auto"></a><span style="display:flex;gap:2px;margin-inline-start:auto"><a href="/teklif/padbol.html" hreflang="tr" lang="tr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">TR</a><a href="/en/quote/padbol.html" hreflang="en" lang="en" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">EN</a><a href="/fr/devis/padbol.html" hreflang="fr" lang="fr" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">FR</a><a href="/ar/quote/padbol.html" hreflang="ar" lang="ar" aria-current="true" style="color:#16171a;background:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">AR</a><a href="/ka/quote/padbol.html" hreflang="ka" lang="ka" style="color:#fff;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:13px;letter-spacing:.04em">KA</a></span><a href="/ar/quote.html" style="color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center">→ جميع نماذج العروض</a></nav>
+<header>
+ <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect x="300" y="60" width="300" height="180" fill="#8a7ff0" opacity=".2"/>
+  <g fill="#bfe3ff" opacity=".12"><rect x="300" y="60" width="40" height="180"/><rect x="560" y="60" width="40" height="180"/></g>
+  <g fill="none" stroke="#fff" stroke-width="3" opacity=".25"><rect x="300" y="60" width="300" height="180"/><line x1="450" y1="50" x2="450" y2="250"/></g>
+  <rect x="0" y="292" width="900" height="8" fill="#e3ef4a" opacity=".8"/>
+ </svg>
+ <div class="in">
+  <h1>طلب عرض سعر لملعب Archvey Padbol</h1>
+  <p>اختر طراز الملعب، وسنرسل عرضًا يشمل الهيكل الفولاذي والزجاج وأرضية PVC المعيارية والإضاءة والمعدات.</p>
+ </div>
+</header>
+
+<main>
+<form id="f" name="padbol-kort-teklif-talebi" method="POST" enctype="multipart/form-data" novalidate>
+ <input type="hidden" name="form-name" value="padbol-kort-teklif-talebi"><input type="hidden" name="dil" value="ar">
+ <p class="hp"><label>اتركه فارغًا <input name="bot-field"></label></p>
+
+ <fieldset>
+  <legend>معلومات المشروع</legend>
+  <div class="grid">
+   <div><label for="yer">موقع المشروع (المدينة / الدولة) <span class="req">*</span></label><input type="text" id="yer" name="konum" required><div class="err">موقع المشروع مطلوب.</div></div>
+   <div><label for="proje">اسم المنشأة / النادي</label><input type="text" id="proje" name="tesis_adi"></div>
+   <div><label for="adet">إجمالي عدد الملاعب <span class="req">*</span></label><div class="unit"><input type="number" id="adet" name="kort_sayisi" min="1" step="1" value="1" inputmode="numeric" required><span>ملعب</span></div><div class="err">أدخل عدد الملاعب.</div></div>
+   <div><label for="ortam">مكان التركيب</label>
+    <select id="ortam" name="kurulum_yeri"><option value="Açık alan">مكان مفتوح</option><option value="Kapalı salon içi">داخل صالة مغلقة</option><option value="Bilmiyorum">لا أعرف</option></select></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>طراز الملعب</legend>
+  <p class="hint">جميع الطرازات بمقاس 6 × 10 م، بهيكل فولاذي مجلفن بالغمس الساخن وشبك فولاذي 50 × 50 × 4 مم.</p>
+  <div class="sys two"><input type="radio" name="model" id="m1" value="Archvey Padbol Classic"><label for="m1">Archvey Padbol Classic<small>6 × 10 م · شبك كلاسيكي · زجاج 10 مم · أرضية PVC معيارية محلية · 4 LED · رياح 90 كم/س</small></label><input type="radio" name="model" id="m2" value="Archvey Padbol Panorama"><label for="m2">Archvey Padbol Panorama<small>6 × 10 م · زجاج بانورامي · زجاج 12 مم · أرضية PVC معيارية Gerflor · 4 LED · رياح 70 كم/س</small></label><input type="radio" name="model" id="m3" value="Archvey Padbol Classic Roof"><label for="m3">Archvey Padbol Classic Roof<small>6 × 10 م · مسقوف · زجاج 10 مم · أرضية PVC معيارية محلية · 8 LED · رياح 90 كم/س</small></label><input type="radio" name="model" id="m4" value="Archvey Padbol Panorama Roof"><label for="m4">Archvey Padbol Panorama Roof<small>6 × 10 م · بانورامي مسقوف · زجاج 12 مم · أرضية PVC معيارية Gerflor · 8 LED · رياح 70 كم/س</small></label><input type="radio" name="model" id="m0" value="Öneri istiyorum" checked><label for="m0">أريد توصية<small>نقترح حسب الموقع والاستخدام</small></label></div>
+  <div class="lists">
+   <div><h4>مشمول في سعر الملعب</h4><ul><li>هيكل فولاذي مجلفن وشبك</li><li>زجاج مقسّى</li><li>أرضية رياضية PVC معيارية</li><li>كشافات LED</li><li>قوائم معدنية وشبكة</li></ul></div>
+   <div><h4>غير مشمول</h4><ul><li>كابل الإضاءة والتمديدات الكهربائية</li><li>الشحن</li><li>التركيب</li></ul></div>
+  </div>
+  <span class="lbl">أضف هذه أيضًا إلى العرض</span>
+  <div class="checks">
+   <label class="ck"><input type="checkbox" name="ek" value="Montaj" checked>التركيب</label>
+   <label class="ck"><input type="checkbox" name="ek" value="Nakliye">الشحن</label>
+  </div>
+  <p class="note">الأسعار تسليم المصنع (EXW). في خدمة التركيب تُغطّى نفقات سفر الفريق وإقامته ووجباته والرافعة بشكل منفصل.</p>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات إضافية</legend>
+  <div class="grid">
+   <div class="full"><label for="notlar">ملاحظات</label><textarea id="notlar" name="notlar" placeholder="حالة الأرضية (خرسانة / أسفلت)، اللون المطلوب، التاريخ المطلوب…"></textarea></div>
+   <div class="full"><label for="dosya">مخطط الموقع أو صورة</label><input type="file" id="dosya" name="dosya" accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png"></div>
+  </div>
+ </fieldset>
+
+ <fieldset>
+  <legend>معلومات الاتصال</legend>
+  <div class="grid">
+   <div><label for="ad">الاسم الكامل <span class="req">*</span></label><input type="text" id="ad" name="ad_soyad" autocomplete="name" required><div class="err">الاسم الكامل مطلوب.</div></div>
+   <div><label for="firma">الشركة / المؤسسة</label><input type="text" id="firma" name="firma" autocomplete="organization"></div>
+   <div><label for="tel">الهاتف <span class="req">*</span></label><input type="tel" id="tel" name="telefon" autocomplete="tel" required><div class="err">رقم الهاتف مطلوب.</div></div>
+   <div><label for="mail">البريد الإلكتروني <span class="req">*</span></label><input type="email" id="mail" name="eposta" autocomplete="email" required><div class="err">أدخل بريدًا إلكترونيًا صالحًا.</div></div>
+  </div>
+ </fieldset>
+
+ <div class="foot">
+  <div><label class="kvkk"><input type="checkbox" id="kvkk" name="kvkk_onay" value="Onaylandı" required>أوافق على معالجة بياناتي الشخصية وفق قانون حماية البيانات الشخصية التركي (KVKK) لإعداد العرض والتواصل معي.</label><div class="err">الموافقة مطلوبة للمتابعة.</div></div>
+  <button type="submit" id="go">إرسال طلب العرض</button>
+ </div>
+</form>
+
+<div id="done">
+ <h2 id="dh">تم استلام طلبك</h2>
+ <p id="dp">شكرًا لك. سيتواصل معك فريقنا قريبًا.</p>
+ <table id="sum"></table>
+ <button type="button" id="again" style="width:auto">طلب جديد</button>
+</div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const f=$('f');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const check=()=>{let ok=true;
+ for(const el of f.querySelectorAll('[required]')){
+  const b=el.closest('div');const v=el.type==='checkbox'?el.checked:el.checkValidity()&&String(el.value).trim()!=='';
+  b.classList.toggle('bad',!v);if(!v&&ok){el.focus();ok=false}}
+ return ok};
+f.addEventListener('input',e=>{const b=e.target.closest('.bad');if(b&&(e.target.type==='checkbox'?e.target.checked:e.target.checkValidity()))b.classList.remove('bad')});
+const L={konum:'الموقع',tesis_adi:'المنشأة',kort_sayisi:'عدد الملاعب',kurulum_yeri:'مكان التركيب',model:'الطراز',ek:'بنود إضافية',notlar:'ملاحظات',ad_soyad:'الاسم الكامل',firma:'الشركة',telefon:'الهاتف',eposta:'البريد الإلكتروني'};
+const GOR=(k,v)=>{if(v==='Öneri istiyorum')return 'أريد توصية';const F=document.getElementById('f');for(const el of F.querySelectorAll('[name="'+k+'"]')){if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===v);if(o)return o.textContent.trim()}else if((el.type==='radio'||el.type==='checkbox')&&el.value===v){const l=(el.id&&F.querySelector('label[for="'+el.id+'"]'))||el.closest('label');if(l){const c=l.cloneNode(true);c.querySelectorAll('small,input').forEach(x=>x.remove());const t=c.textContent.trim();if(t)return t}}}return v};
+const summary=fd=>{const m={};for(const[k,v]of fd.entries()){if(!L[k]||v==='')continue;(m[k]=m[k]||[]).push(GOR(k,v))}
+ return Object.keys(L).filter(k=>m[k]).map(k=>`<tr><td>${L[k]}</td><td>${esc(m[k].join(', '))}</td></tr>`).join('')};
+const resetDone=()=>{$('dh').textContent='تم استلام طلبك';$('dp').textContent='شكرًا لك. سيتواصل معك فريقنا قريبًا.'};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();if(!check())return;
+ const fd=new FormData(f),go=$('go');go.disabled=true;go.textContent='جارٍ الإرسال…';
+ let sent=false;
+ try{const r=await fetch('/',{method:'POST',body:fd});sent=r.ok;if(!r.ok)console.warn('Form gönderimi',r.status)}catch(_){}
+ $('sum').innerHTML=summary(fd);
+ if(!sent){const CANLI=/(archvey\.com|netlify\.app)$/.test(location.hostname);$('dh').textContent=CANLI?'تعذّر إرسال طلبك':'معاينة: لم يُرسَل الطلب';
+  $('dp').textContent=CANLI?'لم يصلنا طلبك. يُرجى المحاولة مرة أخرى بعد قليل، أو إرسال البيانات أدناه إلى info@archvey.com أو عبر واتساب ‎+90 541 689 56 70.':'هذه الصفحة غير متصلة بخادم حاليًا. عند نشر النموذج على الموقع تُرسل الطلبات تلقائيًا. البيانات المدخلة أدناه.'}
+ f.style.display='none';$('done').style.display='block';
+ go.disabled=false;go.textContent='إرسال طلب العرض';window.scrollTo({top:0,behavior:'smooth'});
+});
+$('again').addEventListener('click',()=>{f.reset();$('done').style.display='none';f.style.display='';resetDone()});
+}
+</script>
+
+</body>
+</html>

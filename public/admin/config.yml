@@ -1,0 +1,40 @@
+# ARCHVEY blog yönetim paneli (Decap CMS) — archvey.com/admin
+# "repo" satırını GitHub deposunun adıyla doldurun: kullanici-adi/depo-adi
+backend:
+  name: github
+  repo: archvey/archvey-site
+  branch: main
+
+locale: tr
+site_url: https://www.archvey.com
+display_url: https://www.archvey.com
+logo_url: /assets/img/logo-tam-koyu.png
+
+media_folder: public/uploads/blog
+public_folder: /uploads/blog
+
+i18n:
+  structure: single_file
+  locales: [tr, en]
+  default_locale: tr
+
+collections:
+  - name: blog
+    label: Blog yazıları
+    label_singular: Blog yazısı
+    description: Türkçe yazıyı doldurun. İngilizce sekmesinde çevirisini yazın; İngilizce boş bırakılırsa yazı yalnızca Türkçe blogda yayınlanır.
+    folder: content/blog
+    extension: json
+    format: json
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    i18n: true
+    fields:
+      - {label: Başlık, name: title, widget: string, i18n: true}
+      - {label: Tarih, name: date, widget: datetime, i18n: duplicate, format: "YYYY-MM-DDTHH:mm:ss", date_format: "DD.MM.YYYY", time_format: "HH:mm"}
+      - {label: Kapak fotoğrafı, name: cover, widget: image, required: false, i18n: duplicate}
+      - {label: Kısa özet (listede görünür), name: summary, widget: text, required: false, i18n: true, hint: "1-2 cümle. Boş bırakılırsa yazının başından alınır."}
+      - {label: Yazı, name: body, widget: markdown, i18n: true, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]}
+      - {label: Taslak (yayınlama), name: draft, widget: boolean, default: false, required: false, i18n: duplicate}
