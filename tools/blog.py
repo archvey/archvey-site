@@ -239,5 +239,26 @@ def uret():
     print(f"Blog: {len(liste)} yazı, {len(harita)} sayfa üretildi.")
 
 
+def surum_ekle():
+    """style.css ve main.js bağlantılarına içerik özetini ekler (?v=...). Böylece her yayında
+    tarayıcılar önbellekteki eski dosya yerine yenisini yükler."""
+    import hashlib
+    ozet = {}
+    for yol in ("assets/css/style.css", "assets/js/main.js", "assets/css/guides.css"):
+        f = os.path.join(PUB, yol)
+        if os.path.exists(f):
+            ozet[yol] = hashlib.md5(open(f, "rb").read()).hexdigest()[:10]
+    n = 0
+    for f in glob.glob(os.path.join(PUB, "**", "*.html"), recursive=True):
+        h = open(f, encoding="utf-8").read()
+        y = h
+        for yol, v in ozet.items():
+            y = re.sub(r'(' + re.escape(yol) + r')(\?v=[0-9a-f]+)?(?=["\'])', r"\1?v=" + v, y)
+        if y != h:
+            open(f, "w", encoding="utf-8").write(y); n += 1
+    print(f"Sürüm eklendi: {n} sayfa")
+
+
 if __name__ == "__main__":
     uret()
+    surum_ekle()
