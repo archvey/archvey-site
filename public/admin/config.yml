@@ -15,14 +15,14 @@ public_folder: /uploads/blog
 
 i18n:
   structure: single_file
-  locales: [tr, en]
+  locales: [tr, en, fr]
   default_locale: tr
 
 collections:
   - name: blog
     label: Blog yazıları
     label_singular: Blog yazısı
-    description: Türkçe yazıyı doldurun. İngilizce sekmesinde çevirisini yazın; İngilizce boş bırakılırsa yazı yalnızca Türkçe blogda yayınlanır.
+    description: Türkçe yazıyı doldurun. İngilizce ve Fransızca sekmelerinde çevirilerini yazın; boş bırakılan dilde yazı yayınlanmaz.
     folder: content/blog
     extension: json
     format: json
