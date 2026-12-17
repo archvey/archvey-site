@@ -1,7 +1,7 @@
 """ARCHVEY blog oluşturucu.
 
 Netlify her yayında bu betiği çalıştırır (netlify.toml). content/blog/*.json dosyalarındaki
-yazılardan (yönetim panelinden girilir) Türkçe, İngilizce ve Fransızca blog sayfalarını üretir:
+yazılardan (yönetim panelinden girilir) Türkçe, İngilizce, Fransızca ve Arapça blog sayfalarını üretir:
 
   public/blog.html, public/blog-<slug>.html          (Türkçe)
   public/en/blog.html, public/en/blog-<slug>.html    (İngilizce)
@@ -36,6 +36,10 @@ DIL = {
                bos="Nos premiers articles seront bientôt publiés ici.", oku="Lire la suite →", geri="← Tous les articles",
                ay=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
                og="fr_FR", cta="Demandez un devis pour votre projet", teklif="devis.html", desc="Blog ARCHVEY : actualités et articles sur nos projets de stades, terrains de sport, tribunes et charpentes métalliques."),
+    "ar": dict(sablon="ar/about.html", dizin="ar/", baslik="المدونة", lead="أخبار مشاريعنا ودروس من الميدان ومقالات عن المنشآت الرياضية.",
+               bos="سننشر مقالاتنا الأولى هنا قريبًا.", oku="اقرأ المزيد ←", geri="→ جميع المقالات",
+               ay=["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+               og="ar_AR", cta="اطلب عرض سعر لمشروعك", teklif="quote.html", desc="مدونة ARCHVEY: أخبار ومقالات عن مشاريع الاستادات والملاعب الرياضية والمدرجات والهياكل الفولاذية."),
 }
 DILLER = list(DIL)
 
@@ -116,19 +120,20 @@ def yazilar():
             d = json.load(open(f, encoding="utf-8"))
         except Exception as e:  # bozuk dosya yayını durdurmasın
             print("Atlandı:", f, e); continue
-        tr, en, fr = d.get("tr", {}), d.get("en", {}), d.get("fr", {})
+        V = {L: d.get(L, {}) for L in DILLER}
+        tr = V["tr"]
         if tr.get("draft"):
             continue
         try:
             tarih = dt.datetime.fromisoformat(str(tr.get("date", ""))[:19].replace("Z", ""))
         except ValueError:
             tarih = dt.datetime.fromtimestamp(os.path.getmtime(f))
-        kapak = tr.get("cover") or en.get("cover") or fr.get("cover") or ""
+        kapak = next((V[L].get("cover") for L in DILLER if V[L].get("cover")), "")
         y = {"tarih": tarih, "kapak": kapak}
-        for L, v in (("tr", tr), ("en", en), ("fr", fr)):
+        for L, v in V.items():
             if v.get("title") and v.get("body"):
                 y[L] = {"title": v["title"], "summary": v.get("summary") or duz_metin(v["body"]), "body": v["body"],
-                        "slug": slugla(v["title"])}
+                        "slug": slugla(v["title"] if L != "ar" else (V["en"].get("title") or V["tr"].get("title") or v["title"]))}
         if any(L in y for L in DILLER):
             liste.append(y)
     liste.sort(key=lambda y: y["tarih"], reverse=True)
@@ -263,23 +268,24 @@ def surum_ekle():
     print(f"Sürüm eklendi: {n} sayfa")
 
 
-def fr_menu_blog():
-    """Fransızca sayfaların menüsüne (FAQ'tan önce) Blog bağlantısını ekler; tekrar çalıştırmak zararsızdır."""
-    n = 0
-    for f in glob.glob(os.path.join(PUB, "fr", "**", "*.html"), recursive=True):
-        h = open(f, encoding="utf-8").read()
-        m = re.search(r'<nav[^>]*id=["\']ana-menu["\'].*?</ul>', h, flags=re.S)
-        if not m or re.search(r'href=["\'][^"\']*blog(?:\.html)?["\']', m.group(0)):
-            continue
-        yeni = re.sub(r'<li><a href="((?:\.\./)*)faq\.html"', lambda k: f'<li><a href="{k.group(1)}blog.html">Blog</a></li><li><a href="{k.group(1)}faq.html"', m.group(0), count=1)
-        if yeni == m.group(0):  # rehber sayfaları: href='/fr/faq'
-            yeni = re.sub(r"<li><a href='/fr/faq'", "<li><a href='/fr/blog.html'>Blog</a></li><li><a href='/fr/faq'", m.group(0), count=1)
-        if yeni != m.group(0):
-            open(f, "w", encoding="utf-8").write(h[:m.start()] + yeni + h[m.end():]); n += 1
-    print(f"FR menüsüne Blog eklendi: {n} sayfa")
+def menu_blog():
+    """Fransızca ve Arapça sayfaların menüsüne (SSS'den önce) Blog bağlantısını ekler; tekrar çalıştırmak zararsızdır."""
+    for dil, ad in (("fr", "Blog"), ("ar", "المدونة")):
+        n = 0
+        for f in glob.glob(os.path.join(PUB, dil, "**", "*.html"), recursive=True):
+            h = open(f, encoding="utf-8").read()
+            m = re.search(r'<nav[^>]*id=["\']ana-menu["\'].*?</ul>', h, flags=re.S)
+            if not m or re.search(r'href=["\'][^"\']*blog(?:\.html)?["\']', m.group(0)):
+                continue
+            yeni = re.sub(r'<li><a href="((?:\.\./)*)faq\.html"', lambda k: f'<li><a href="{k.group(1)}blog.html">{ad}</a></li><li><a href="{k.group(1)}faq.html"', m.group(0), count=1)
+            if yeni == m.group(0):  # rehber sayfaları: href='/fr/faq'
+                yeni = re.sub(rf"<li><a href='/{dil}/faq'", f"<li><a href='/{dil}/blog.html'>{ad}</a></li><li><a href='/{dil}/faq'", m.group(0), count=1)
+            if yeni != m.group(0):
+                open(f, "w", encoding="utf-8").write(h[:m.start()] + yeni + h[m.end():]); n += 1
+        print(f"{dil.upper()} menüsüne Blog eklendi: {n} sayfa")
 
 
 if __name__ == "__main__":
-    fr_menu_blog()
+    menu_blog()
     uret()
     surum_ekle()
