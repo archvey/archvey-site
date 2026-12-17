@@ -22,6 +22,19 @@
   // ---- Çerez onayı (KVKK) ----
   // Tercih: {v:1, t:zaman, harita:bool, analitik:bool}; 12 ay sonra yeniden sorulur.
   var KEY = 'archvey-cerez', YIL = 365 * 24 * 3600 * 1000;
+  // Google Analytics 4 (archvey.com mülkü). Yalnızca ziyaretçi "Analitik"e onay verirse yüklenir.
+  window.ARCHVEY_GA4 = window.ARCHVEY_GA4 || 'G-X4BEEDLY0Y';
+  (function () {
+    var L = (document.documentElement.lang || 'tr').slice(0, 2);
+    var T = { tr: 'Ziyaretçi istatistiklerini ölçmek için Google Analytics (yalnızca onayınızla).',
+      en: 'Google Analytics, to measure visitor statistics (only with your consent).',
+      fr: "Google Analytics, pour mesurer la fréquentation (uniquement avec votre accord).",
+      ar: 'Google Analytics لقياس إحصاءات الزوار (بموافقتك فقط).' };
+    document.querySelectorAll('input[data-cat="analitik"]').forEach(function (c) {
+      c.disabled = false;
+      var sm = c.parentNode && c.parentNode.querySelector('small'); if (sm) sm.textContent = T[L] || T.en;
+    });
+  })();
   function getPref() {
     try { var p = JSON.parse(localStorage.getItem(KEY) || 'null'); if (p && p.v === 1 && Date.now() - p.t < YIL) return p; } catch (e) {}
     return null;
@@ -38,7 +51,7 @@
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
-    gtag('js', new Date()); gtag('config', id, { anonymize_ip: true });
+    gtag('js', new Date()); gtag('config', id, { anonymize_ip: true, cookie_expires: 36720000 }); // ~14 ay
   }
   function loadMaps() {
     document.querySelectorAll('.map-gate').forEach(function (g) {
