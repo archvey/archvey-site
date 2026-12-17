@@ -1,7 +1,7 @@
 """ARCHVEY blog oluşturucu.
 
 Netlify her yayında bu betiği çalıştırır (netlify.toml). content/blog/*.json dosyalarındaki
-yazılardan (yönetim panelinden girilir) Türkçe ve İngilizce blog sayfalarını üretir:
+yazılardan (yönetim panelinden girilir) Türkçe, İngilizce ve Fransızca blog sayfalarını üretir:
 
   public/blog.html, public/blog-<slug>.html          (Türkçe)
   public/en/blog.html, public/en/blog-<slug>.html    (İngilizce)
@@ -32,6 +32,10 @@ DIL = {
                bos="Our first articles will be published here soon.", oku="Read more →", geri="← All posts",
                ay=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
                og="en_GB", cta="Get a quote for your project", teklif="quote.html", desc="ARCHVEY blog: news and articles from stadium, sports pitch, grandstand and steel structure projects."),
+    "fr": dict(sablon="fr/a-propos.html", dizin="fr/", baslik="Blog", lead="Actualités de nos projets, retours du terrain et articles sur les équipements sportifs.",
+               bos="Nos premiers articles seront bientôt publiés ici.", oku="Lire la suite →", geri="← Tous les articles",
+               ay=["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+               og="fr_FR", cta="Demandez un devis pour votre projet", teklif="devis.html", desc="Blog ARCHVEY : actualités et articles sur nos projets de stades, terrains de sport, tribunes et charpentes métalliques."),
 }
 DILLER = list(DIL)
 
@@ -112,20 +116,20 @@ def yazilar():
             d = json.load(open(f, encoding="utf-8"))
         except Exception as e:  # bozuk dosya yayını durdurmasın
             print("Atlandı:", f, e); continue
-        tr, en = d.get("tr", {}), d.get("en", {})
+        tr, en, fr = d.get("tr", {}), d.get("en", {}), d.get("fr", {})
         if tr.get("draft"):
             continue
         try:
             tarih = dt.datetime.fromisoformat(str(tr.get("date", ""))[:19].replace("Z", ""))
         except ValueError:
             tarih = dt.datetime.fromtimestamp(os.path.getmtime(f))
-        kapak = tr.get("cover") or en.get("cover") or ""
+        kapak = tr.get("cover") or en.get("cover") or fr.get("cover") or ""
         y = {"tarih": tarih, "kapak": kapak}
-        for L, v in (("tr", tr), ("en", en)):
+        for L, v in (("tr", tr), ("en", en), ("fr", fr)):
             if v.get("title") and v.get("body"):
                 y[L] = {"title": v["title"], "summary": v.get("summary") or duz_metin(v["body"]), "body": v["body"],
                         "slug": slugla(v["title"])}
-        if "tr" in y or "en" in y:
+        if any(L in y for L in DILLER):
             liste.append(y)
     liste.sort(key=lambda y: y["tarih"], reverse=True)
     # aynı adlı yazılar çakışmasın
@@ -211,7 +215,7 @@ def uret():
         govde = (f'<section class="page-head"><div class="wrap"><h1>{c["baslik"]}</h1>\n<p class="lead">{c["lead"]}</p></div></section>\n'
                  f'<section class="section"><div class="wrap">{icerik}</div></section>')
         ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "ARCHVEY Blog", "url": f"{SITE}/{c['dizin']}blog.html", "inLanguage": L}]
-        sayfa(L, "blog.html", {"tr": "blog.html", "en": "blog.html"}, c["baslik"], c["desc"], govde, ld)
+        sayfa(L, "blog.html", {l: "blog.html" for l in DILLER}, c["baslik"], c["desc"], govde, ld)
         harita.append(f"{SITE}/{c['dizin']}blog.html")
         # yazı sayfaları
         for y in benim:
@@ -259,6 +263,23 @@ def surum_ekle():
     print(f"Sürüm eklendi: {n} sayfa")
 
 
+def fr_menu_blog():
+    """Fransızca sayfaların menüsüne (FAQ'tan önce) Blog bağlantısını ekler; tekrar çalıştırmak zararsızdır."""
+    n = 0
+    for f in glob.glob(os.path.join(PUB, "fr", "**", "*.html"), recursive=True):
+        h = open(f, encoding="utf-8").read()
+        m = re.search(r'<nav[^>]*id=["\']ana-menu["\'].*?</ul>', h, flags=re.S)
+        if not m or re.search(r'href=["\'][^"\']*blog(?:\.html)?["\']', m.group(0)):
+            continue
+        yeni = re.sub(r'<li><a href="((?:\.\./)*)faq\.html"', lambda k: f'<li><a href="{k.group(1)}blog.html">Blog</a></li><li><a href="{k.group(1)}faq.html"', m.group(0), count=1)
+        if yeni == m.group(0):  # rehber sayfaları: href='/fr/faq'
+            yeni = re.sub(r"<li><a href='/fr/faq'", "<li><a href='/fr/blog.html'>Blog</a></li><li><a href='/fr/faq'", m.group(0), count=1)
+        if yeni != m.group(0):
+            open(f, "w", encoding="utf-8").write(h[:m.start()] + yeni + h[m.end():]); n += 1
+    print(f"FR menüsüne Blog eklendi: {n} sayfa")
+
+
 if __name__ == "__main__":
+    fr_menu_blog()
     uret()
     surum_ekle()
