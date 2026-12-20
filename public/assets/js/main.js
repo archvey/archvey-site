@@ -22,7 +22,7 @@
   // ---- Çerez onayı (KVKK) ----
   // Tercih: {v:1, t:zaman, harita:bool, analitik:bool}; 12 ay sonra yeniden sorulur.
   var KEY = 'archvey-cerez', YIL = 365 * 24 * 3600 * 1000;
-  // Google Analytics 4 (archvey.com mülkü). Yalnızca ziyaretçi "Analitik"e onay verirse yüklenir.
+  // Google Analytics 4 (archvey.com mülkü). Consent Mode v2: onaysız ziyaretçide çerezsiz çalışır.
   window.ARCHVEY_GA4 = window.ARCHVEY_GA4 || 'G-X4BEEDLY0Y';
   (function () {
     var L = (document.documentElement.lang || 'tr').slice(0, 2);
@@ -30,6 +30,13 @@
       en: 'Google Analytics, to measure visitor statistics (only with your consent).',
       fr: "Google Analytics, pour mesurer la fréquentation (uniquement avec votre accord).",
       ar: 'Google Analytics لقياس إحصاءات الزوار (بموافقتك فقط).' };
+    // Bant metni: analitiği de açıkça belirt (20.12.2026)
+    var B = { tr: ['Onay vermeniz halinde harita gibi üçüncü taraf içerikleri göstermek için ek çerezler kullanılır.', 'Onay vermeniz halinde, harita gibi üçüncü taraf içerikleri göstermek ve siteyi geliştirmek için ziyaret istatistiklerini (Google Analytics) ölçmek amacıyla ek çerezler kullanılır.'],
+      en: ['With your consent, we use additional cookies to show third-party content such as maps.', 'With your consent, we use additional cookies to show third-party content such as maps and to measure visit statistics (Google Analytics) so we can improve the site.'],
+      fr: ['Avec votre accord, des cookies supplémentaires servent à afficher des contenus tiers comme les cartes.', "Avec votre accord, des cookies supplémentaires servent à afficher des contenus tiers comme les cartes et à mesurer la fréquentation (Google Analytics) afin d'améliorer le site."],
+      ar: ['وبموافقتك نستخدم ملفات تعريف ارتباط إضافية لعرض محتوى الأطراف الثالثة مثل الخرائط.', 'وبموافقتك نستخدم ملفات تعريف ارتباط إضافية لعرض محتوى الأطراف الثالثة مثل الخرائط ولقياس إحصاءات الزيارات (Google Analytics) بهدف تحسين الموقع.'] };
+    var bp = document.querySelector('#cerez > p'), bt = B[L];
+    if (bp && bt) bp.childNodes.forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.indexOf(bt[0]) > -1) n.nodeValue = n.nodeValue.replace(bt[0], bt[1]); });
     document.querySelectorAll('input[data-cat="analitik"]').forEach(function (c) {
       c.disabled = false;
       var sm = c.parentNode && c.parentNode.querySelector('small'); if (sm) sm.textContent = T[L] || T.en;
@@ -44,15 +51,34 @@
     try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {}
     return p;
   }
-  function loadGA() {
+  // Google Consent Mode v2 (gelişmiş, 20.12.2026): GA etiketi her ziyarette yüklenir.
+  // Onay yoksa analytics_storage "denied" kalır: çerez yazılmaz, yalnız anonim sinyal gider
+  // (Google genel istatistikleri tahmin eder). Onay verilince "granted" olur. Reklam izinleri hep "denied".
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { dataLayer.push(arguments); };
+  function initGA(granted) {
     var id = window.ARCHVEY_GA4; if (!id || window.__gaLoaded) return; window.__gaLoaded = true;
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      analytics_storage: granted ? 'granted' : 'denied', wait_for_update: 500 });
+    gtag('set', 'ads_data_redaction', true);
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
     gtag('js', new Date()); gtag('config', id, { anonymize_ip: true, cookie_expires: 36720000 }); // ~14 ay
   }
+  function loadGA() {
+    if (!window.__gaLoaded) { initGA(true); return; }
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+  // Çerezsiz toplam ziyaret sayacı (Cloudflare Web Analytics). Jeton girilince etkinleşir.
+  window.ARCHVEY_CF_TOKEN = window.ARCHVEY_CF_TOKEN || '';
+  (function () {
+    var tk = window.ARCHVEY_CF_TOKEN; if (!tk) return;
+    var c = document.createElement('script'); c.defer = true;
+    c.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    c.setAttribute('data-cf-beacon', JSON.stringify({ token: tk }));
+    document.head.appendChild(c);
+  })();
   function loadMaps() {
     document.querySelectorAll('.map-gate').forEach(function (g) {
       if (g.querySelector('iframe')) return;
@@ -76,6 +102,7 @@
   }
   function closeBar() { if (bar) bar.hidden = true; document.body.classList.remove('cookie-open'); }
   var cur = getPref();
+  initGA(!!(cur && cur.analitik));
   if (cur) apply(cur); else openBar(false);
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-cerez]'); if (!t) return;
