@@ -1043,3 +1043,10 @@ html[dir=rtl] .bb-ust{letter-spacing:0}
 .sm-ikon svg{width:24px;height:24px}
 .map-ph .sm-ikon{background:#1877f2}
 @media(max-width:900px){.sosyal-grid{grid-template-columns:1fr}.sosyal-fb{height:520px}}
+
+/* ürün sayfası: açılışta tam genişlik video, altında başlık */
+.phero-video{display:block;min-height:0}
+.phero-media{background:var(--dark);line-height:0}
+.phero-media video{display:block;width:min(100%,calc((100vh + 24px)*16/9));aspect-ratio:16/9;height:auto;margin:0 auto;background:#000;object-fit:contain}
+.phero-video .phero-content{padding-top:26px;padding-bottom:44px}
+@media (max-width:760px){.phero-video{min-height:0}.phero-video .phero-content{padding-top:18px;padding-bottom:34px}}

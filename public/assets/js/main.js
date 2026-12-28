@@ -181,6 +181,7 @@
 
   // Süreç videosu: görünür olunca oynat
   var pv = document.querySelectorAll('video[data-autoplay]');
+  if (reduce) pv.forEach(function (v) { v.autoplay = false; v.pause(); });
   if (pv.length && 'IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
