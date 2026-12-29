@@ -1050,3 +1050,15 @@ html[dir=rtl] .bb-ust{letter-spacing:0}
 .phero-media video{display:block;width:min(100%,calc((100vh + 24px)*16/9));aspect-ratio:16/9;height:auto;margin:0 auto;background:#000;object-fit:contain}
 .phero-video .phero-content{padding-top:26px;padding-bottom:44px}
 @media (max-width:760px){.phero-video{min-height:0}.phero-video .phero-content{padding-top:18px;padding-bottom:34px}}
+
+/* masaüstü: video başlığın yanında, daha küçük; mobilde üstte tam genişlik kalır */
+@media (min-width:1000px){
+  .phero-video{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:center;padding:44px max(24px,calc((100% - var(--wrap))/2 + 24px)) 52px}
+  .phero-video .phero-media{grid-column:2;grid-row:1;border-radius:12px;overflow:hidden}
+  .phero-video .phero-media video{width:100%}
+  .phero-video .phero-content{grid-column:1;grid-row:1;max-width:none;margin:0;padding:0}
+  .phero-video h1{font-size:clamp(2rem,3.2vw,2.9rem)}
+  .phero-video .bhero-logo img{width:min(360px,100%)}
+  .media-sec>.wrap:has(>.media-frame>video){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-items:center}
+  .media-sec>.wrap:has(>.media-frame>video)>.sl-head{margin-bottom:0}
+}
