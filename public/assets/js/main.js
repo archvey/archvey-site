@@ -169,7 +169,7 @@
     }, { passive: true });
   }
   // Hero videoları: durdur/oynat; hareket azaltma tercihinde başta durur
-  var hv = document.querySelectorAll('.xhero video'), pb = document.querySelector('[data-pause]');
+  var hv = document.querySelectorAll('.xhero video, .hero video'), pb = document.querySelector('[data-pause]');
   function setPlay(on) {
     hv.forEach(function (v) { if (on) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); });
     if (pb) { pb.textContent = on ? '❚❚' : '▶'; pb.setAttribute('aria-label', pb.getAttribute(on ? 'data-l-pause' : 'data-l-play')); }
